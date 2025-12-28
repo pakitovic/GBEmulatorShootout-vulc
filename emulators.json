@@ -57,7 +57,7 @@
   },
   "Emmy": {
     "file": "emmy.json",
-    "url": "https://emmy.n1ark.com/"
+    "url": "https://emmy-gbc.vercel.app/"
   },
   "gameroy": {
     "file": "gameroy.json",
