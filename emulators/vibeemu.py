@@ -12,12 +12,9 @@ import PIL.Image
 # Game Boy LCD refresh rate used by the core.
 GB_FPS = 59.7275
 
-# Use SameBoy's measured startup timings as the minimum headless runtime so
-# vibeEmu runs long enough before capturing framebuffer results.
-# DMG: 6.5s (~389 frames), CGB: 3.5s (~209 frames) at GB_FPS.
 STARTUP_SECONDS_BY_MODEL = {
-    DMG: 6.5,
-    CGB: 3.5,
+    DMG: 8,
+    CGB: 5,
 }
 
 
