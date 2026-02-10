@@ -13,8 +13,8 @@ import PIL.Image
 GB_FPS = 59.7275
 
 STARTUP_SECONDS_BY_MODEL = {
-    DMG: 8,
-    CGB: 5,
+    DMG: 10,
+    CGB: 7,
 }
 
 
