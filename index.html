@@ -236,6 +236,49 @@
                 padding: 10px 12px;
                 box-shadow: var(--shadow);
             }
+
+            .model-filters {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 6px;
+                font-size: 11px;
+                color: var(--muted);
+            }
+            .model-filters label {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                cursor: pointer;
+                user-select: none;
+            }
+            .model-filters input[type="checkbox"] {
+                margin: 0;
+                cursor: pointer;
+            }
+
+            .reset-btn {
+                display: none;
+                align-items: center;
+                gap: 4px;
+                margin-top: 6px;
+                padding: 3px 10px;
+                font-size: 11px;
+                line-height: 16px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--surface-2);
+                color: var(--muted);
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .reset-btn:hover {
+                color: var(--text);
+                border-color: var(--border-strong);
+            }
+            .reset-btn.active {
+                display: inline-flex;
+            }
         </style>
     </head>
     <body>
@@ -247,7 +290,7 @@
                 <aside>
                     <a href="https://github.com/vulcandth/GBEmulatorShootout">GitHub</a>
                     &middot;
-                    Last site update: 2026-02-11 01:05 Coordinated Universal Time
+                    Last site update: 2026-02-11 01:21 Central Standard Time
                 </aside>
             </header>
 
@@ -257,6 +300,12 @@
                         <tr>
                             <th style="text-align:left">
                                 Tests: <span id="rowCount" class="emu-meta">263</span>
+                                <div class="model-filters">
+                                    <label><input type="checkbox" id="filter-dmg" checked> DMG</label>
+                                    <label><input type="checkbox" id="filter-cgb" checked> CGB</label>
+                                    <label><input type="checkbox" id="filter-sgb" checked> SGB</label>
+                                </div>
+                                <button type="button" class="reset-btn" id="resetFilters">Reset filters <span id="filterBadge"></span></button>
                             </th>
                             <th class="emulator">
                                 <span class="emu-title">
@@ -601,7 +650,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">acid/&#8203;which.gb (DMG)</th>
                                 <td class="INFO">
                                     INFO<br>
@@ -670,7 +719,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">acid/&#8203;which.gb (GBC)</th>
                                 <td class="INFO">
                                     INFO<br>
@@ -738,7 +787,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 <a href="https://github.com/mattcurrie/dmg-acid2">acid/&#8203;dmg-acid2.gb</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-2-acid-dmg-acid2-gb" aria-label="Show test info">i</button>
@@ -813,7 +862,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 <a href="https://github.com/mattcurrie/cgb-acid2">acid/&#8203;cgb-acid2.gbc</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-3-acid-cgb-acid2-gbc" aria-label="Show test info">i</button>
@@ -887,7 +936,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 <a href="https://github.com/mattcurrie/cgb-acid-hell">acid/&#8203;cgb-acid-hell.gbc</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-4-acid-cgb-acid-hell-gbc" aria-label="Show test info">i</button>
@@ -961,7 +1010,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;01-special.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1031,7 +1080,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;02-interrupts.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1101,7 +1150,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;03-op_sp,hl.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1171,7 +1220,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;04-op_r,imm.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1241,7 +1290,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;05-op_rp.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1311,7 +1360,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;06-ld_r,r.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1381,7 +1430,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;07-jr,jp,call,ret,rst.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1451,7 +1500,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;08-misc_instrs.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1521,7 +1570,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;09-op_r,r.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1591,7 +1640,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;10-bit_ops.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1661,7 +1710,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;cpu_instrs/&#8203;11-op_a,(hl).gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1731,7 +1780,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;halt_bug.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1801,7 +1850,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;instr_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1871,7 +1920,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;interrupt_time.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -1940,7 +1989,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing/&#8203;01-read_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2010,7 +2059,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing/&#8203;02-write_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2080,7 +2129,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing/&#8203;03-modify_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2150,7 +2199,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing-2/&#8203;01-read_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2220,7 +2269,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing-2/&#8203;02-write_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2290,7 +2339,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;mem_timing-2/&#8203;03-modify_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2360,7 +2409,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;1-lcd_sync.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2430,7 +2479,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;2-causes.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2500,7 +2549,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;3-non_causes.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2570,7 +2619,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;4-scanline_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2640,7 +2689,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;5-timing_bug.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2710,7 +2759,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;6-timing_no_bug.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2780,7 +2829,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;oam_bug/&#8203;8-instr_effect.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2850,7 +2899,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;01-registers.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2920,7 +2969,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;02-len_ctr.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -2990,7 +3039,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;03-trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3060,7 +3109,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;04-sweep.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3130,7 +3179,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;05-sweep_details.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3200,7 +3249,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;06-overflow_on_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3270,7 +3319,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;07-len_sweep_period_sync.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3340,7 +3389,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;08-len_ctr_during_power.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3410,7 +3459,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;09-wave_read_while_on.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3480,7 +3529,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;10-wave_trigger_while_on.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3550,7 +3599,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;11-regs_after_power.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3620,7 +3669,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">blarg/&#8203;dmg_sound/&#8203;12-wave_write_while_on.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3690,7 +3739,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;01-registers.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3759,7 +3808,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;02-len_ctr.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3828,7 +3877,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;03-trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3897,7 +3946,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;04-sweep.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -3966,7 +4015,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;05-sweep_details.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4035,7 +4084,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;06-overflow_on_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4104,7 +4153,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;07-len_sweep_period_sync.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4173,7 +4222,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;08-len_ctr_during_power.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4242,7 +4291,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;09-wave_read_while_on.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4311,7 +4360,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;10-wave_trigger_while_on.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4380,7 +4429,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;11-regs_after_power.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4449,7 +4498,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">blarg/&#8203;cgb_sound/&#8203;12-wave.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -4518,7 +4567,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 daid/&#8203;ppu_scanline_bgp.gb (DMG)
                                 <button type="button" class="info-btn" popovertarget="testinfo-56-daid-ppu_scanline_bgp-gb-dmg" aria-label="Show test info">i</button>
@@ -4594,7 +4643,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 daid/&#8203;ppu_scanline_bgp.gb (GBC)
                                 <button type="button" class="info-btn" popovertarget="testinfo-57-daid-ppu_scanline_bgp-gb-gbc" aria-label="Show test info">i</button>
@@ -4669,7 +4718,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 daid/&#8203;stop_instr.gb (DMG)
                                 <button type="button" class="info-btn" popovertarget="testinfo-58-daid-stop_instr-gb-dmg" aria-label="Show test info">i</button>
@@ -4745,7 +4794,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 daid/&#8203;stop_instr.gb (GBC)
                                 <button type="button" class="info-btn" popovertarget="testinfo-59-daid-stop_instr-gb-gbc" aria-label="Show test info">i</button>
@@ -4821,7 +4870,7 @@
                                     <img class="screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAAAWklEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6GA6fAAGGl3PaAAAAAElFTkSuQmCC">
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 daid/&#8203;stop_instr_gbc_mode3.gb
                                 <button type="button" class="info-btn" popovertarget="testinfo-60-daid-stop_instr_gbc_mode3-gb" aria-label="Show test info">i</button>
@@ -4896,7 +4945,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 daid/&#8203;speed_switch_timing_div.gbc
                                 <button type="button" class="info-btn" popovertarget="testinfo-61-daid-speed_switch_timing_div-gbc" aria-label="Show test info">i</button>
@@ -4971,7 +5020,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">daid/&#8203;speed_switch_timing_ly.gbc</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5040,7 +5089,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">daid/&#8203;speed_switch_timing_stat.gbc</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5109,7 +5158,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 <a href="https://github.com/daid/GBEmulatorShootout/blob/main/tests/daid/rom_and_ram.gb">daid/&#8203;rom_and_ram.gb</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-64-daid-rom_and_ram-gb" aria-label="Show test info">i</button>
@@ -5183,7 +5232,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">ax6/&#8203;rtc3test-1.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5252,7 +5301,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">ax6/&#8203;rtc3test-2.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5321,7 +5370,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">ax6/&#8203;rtc3test-3.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5390,7 +5439,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;add_sp_e_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5460,7 +5509,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;bits/&#8203;mem_oam.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5530,7 +5579,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;bits/&#8203;reg_f.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5600,7 +5649,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;bits/&#8203;unused_hwio-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5670,7 +5719,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;boot_div-dmgABCmgb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5740,7 +5789,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;boot_hwio-dmgABCmgb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5810,7 +5859,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;boot_regs-dmgABC.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5880,7 +5929,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;call_cc_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -5950,7 +5999,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;call_cc_timing2.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6020,7 +6069,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;call_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6090,7 +6139,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;call_timing2.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6160,7 +6209,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;div_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6230,7 +6279,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;di_timing-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6300,7 +6349,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ei_sequence.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6370,7 +6419,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ei_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6440,7 +6489,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;halt_ime0_ei.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6510,7 +6559,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;halt_ime0_nointr_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6580,7 +6629,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;halt_ime1_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6650,7 +6699,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;halt_ime1_timing2-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6720,7 +6769,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;if_ie_registers.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6790,7 +6839,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;instr/&#8203;daa.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6860,7 +6909,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;interrupts/&#8203;ie_push.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -6930,7 +6979,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;intr_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7000,7 +7049,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;jp_cc_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7070,7 +7119,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;jp_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7140,7 +7189,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ld_hl_sp_e_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7210,7 +7259,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma/&#8203;basic.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7280,7 +7329,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma/&#8203;reg_read.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7350,7 +7399,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma/&#8203;sources-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7420,7 +7469,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7490,7 +7539,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma_start.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7560,7 +7609,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;oam_dma_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7630,7 +7679,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;pop_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7700,7 +7749,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;hblank_ly_scx_timing-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7770,7 +7819,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_1_2_timing-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7840,7 +7889,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_2_0_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7910,7 +7959,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_2_mode0_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -7980,7 +8029,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_2_mode0_timing_sprites.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8050,7 +8099,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_2_mode3_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8120,7 +8169,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;intr_2_oam_ok_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8190,7 +8239,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;lcdon_timing-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8260,7 +8309,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;lcdon_write_timing-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8330,7 +8379,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;stat_irq_blocking.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8400,7 +8449,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;stat_lyc_onoff.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8470,7 +8519,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ppu/&#8203;vblank_stat_intr-GS.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8540,7 +8589,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;push_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8610,7 +8659,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;rapid_di_ei.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8680,7 +8729,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;reti_intr_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8750,7 +8799,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;reti_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8820,7 +8869,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ret_cc_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8890,7 +8939,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;ret_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -8960,7 +9009,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;rst_timing.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9030,7 +9079,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;serial/&#8203;boot_sclk_align-dmgABCmgb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9100,7 +9149,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;div_write.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9170,7 +9219,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;rapid_toggle.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9240,7 +9289,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim00.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9310,7 +9359,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim00_div_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9380,7 +9429,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim01.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9450,7 +9499,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim01_div_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9520,7 +9569,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim10.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9590,7 +9639,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim10_div_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9660,7 +9709,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim11.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9730,7 +9779,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tim11_div_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9800,7 +9849,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tima_reload.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9870,7 +9919,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tima_write_reloading.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -9940,7 +9989,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;acceptance/&#8203;timer/&#8203;tma_write_reloading.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10010,7 +10059,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;bits_bank1.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10080,7 +10129,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;bits_bank2.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10150,7 +10199,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;bits_mode.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10220,7 +10269,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;bits_ramg.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10290,7 +10339,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;multicart_rom_8Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10360,7 +10409,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;ram_256kb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10430,7 +10479,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;ram_64kb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10500,7 +10549,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_16Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10570,7 +10619,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_1Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10640,7 +10689,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_2Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10710,7 +10759,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_4Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10780,7 +10829,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_512kb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10850,7 +10899,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc1/&#8203;rom_8Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10920,7 +10969,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;bits_ramg.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -10990,7 +11039,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;bits_romb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11060,7 +11109,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;bits_unused.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11130,7 +11179,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;ram.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11200,7 +11249,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;rom_1Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11270,7 +11319,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;rom_2Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11340,7 +11389,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc2/&#8203;rom_512kb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11410,7 +11459,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_16Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11480,7 +11529,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_1Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11550,7 +11599,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_2Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11620,7 +11669,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_32Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11690,7 +11739,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_4Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11760,7 +11809,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_512kb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11830,7 +11879,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_64Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11900,7 +11949,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;emulator-only/&#8203;mbc5/&#8203;rom_8Mb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -11970,7 +12019,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mooneye/&#8203;manual-only/&#8203;sprite_priority.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12040,7 +12089,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">mooneye/&#8203;misc/&#8203;boot_div-cgbABCDE.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12109,7 +12158,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">mooneye/&#8203;misc/&#8203;boot_regs-cgb.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12178,7 +12227,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_align.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12239,7 +12288,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_align_cpu.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12300,7 +12349,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12361,7 +12410,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_duty.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12422,7 +12471,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_duty_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12483,7 +12532,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_freq_change.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12544,7 +12593,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_nrx2_glitch.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12605,7 +12654,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_nrx2_speed_change.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12666,7 +12715,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12727,7 +12776,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_restart_nrx2_glitch.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12788,7 +12837,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_stop_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12849,7 +12898,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_stop_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12910,7 +12959,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_sweep.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -12971,7 +13020,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_sweep_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13032,7 +13081,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_sweep_restart_2.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13101,7 +13150,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_volume.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13162,7 +13211,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_1/&#8203;channel_1_volume_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13223,7 +13272,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_align.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13284,7 +13333,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_align_cpu.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13345,7 +13394,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13406,7 +13455,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_duty.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13467,7 +13516,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_duty_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13528,7 +13577,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_freq_change.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13589,7 +13638,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_nrx2_glitch.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13650,7 +13699,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_nrx2_speed_change.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13711,7 +13760,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13772,7 +13821,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_restart_nrx2_glitch.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13833,7 +13882,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_stop_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13894,7 +13943,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_stop_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -13955,7 +14004,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_volume.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14016,7 +14065,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_2/&#8203;channel_2_volume_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14077,7 +14126,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_and_glitch.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14138,7 +14187,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14199,7 +14248,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_first_sample.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14260,7 +14309,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_freq_change_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14321,7 +14370,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_restart_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14382,7 +14431,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_restart_during_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14443,7 +14492,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_restart_stop_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14504,7 +14553,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_shift_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14565,7 +14614,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_shift_skip_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14626,7 +14675,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_stop_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14687,7 +14736,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_stop_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14748,7 +14797,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_wave_ram_locked_write.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14817,7 +14866,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_3/&#8203;channel_3_wave_ram_sync.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14878,7 +14927,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_align.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -14939,7 +14988,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_delay.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15000,7 +15049,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_equivalent_frequencies.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15061,7 +15110,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_frequency_alignment.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15122,7 +15171,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_freq_change.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15183,7 +15232,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15244,7 +15293,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr15.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15305,7 +15354,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr_15_7.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15366,7 +15415,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr_7_15.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15427,7 +15476,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr_restart.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15488,7 +15537,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_lfsr_restart_fast.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15549,7 +15598,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;channel_4/&#8203;channel_4_volume_div.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15610,7 +15659,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;div_trigger_volume_10.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15671,7 +15720,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;div_write_trigger.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15740,7 +15789,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;div_write_trigger_10.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15809,7 +15858,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;div_write_trigger_volume.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15870,7 +15919,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;apu/&#8203;div_write_trigger_volume_10.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -15931,7 +15980,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;dma/&#8203;gbc_dma_cont.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16000,7 +16049,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;dma/&#8203;gdma_addr_mask.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16069,7 +16118,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;dma/&#8203;hdma_lcd_off.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16138,7 +16187,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;dma/&#8203;hdma_mode0.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16207,7 +16256,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">samesuite/&#8203;ppu/&#8203;blocking_bgpi_increase.gb</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16276,7 +16325,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="SGB">
                                 <th class="test">samesuite/&#8203;sgb/&#8203;command_mlt_req.gb</th>
                                 <td class="NO_RESULT">
                                     No result
@@ -16341,7 +16390,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="SGB">
                                 <th class="test">samesuite/&#8203;sgb/&#8203;command_mlt_req_1_incrementing.gb</th>
                                 <td class="NO_RESULT">
                                     No result
@@ -16406,7 +16455,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 <a href="https://github.com/Hacktix/BullyGB">hacktix/&#8203;bully.gb (DMG)</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-233-hacktix-bully-gb-dmg" aria-label="Show test info">i</button>
@@ -16482,7 +16531,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="CGB">
                                 <th class="test">
                                 <a href="https://github.com/Hacktix/BullyGB">hacktix/&#8203;bully.gb (GBC)</a>
                                 <button type="button" class="info-btn" popovertarget="testinfo-234-hacktix-bully-gb-gbc" aria-label="Show test info">i</button>
@@ -16557,7 +16606,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 hacktix/&#8203;strikethrough.gb
                                 <button type="button" class="info-btn" popovertarget="testinfo-235-hacktix-strikethrough-gb" aria-label="Show test info">i</button>
@@ -16633,7 +16682,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 cpp/&#8203;rtc-invalid-banks-test.gb
                                 <button type="button" class="info-btn" popovertarget="testinfo-236-cpp-rtc-invalid-banks-test-gb" aria-label="Show test info">i</button>
@@ -16709,7 +16758,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 cpp/&#8203;latch-rtc-test.gb
                                 <button type="button" class="info-btn" popovertarget="testinfo-237-cpp-latch-rtc-test-gb" aria-label="Show test info">i</button>
@@ -16785,7 +16834,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">
                                 cpp/&#8203;ramg-mbc3-test.gb
                                 <button type="button" class="info-btn" popovertarget="testinfo-238-cpp-ramg-mbc3-test-gb" aria-label="Show test info">i</button>
@@ -16861,7 +16910,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m2_win_en_toggle.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -16931,7 +16980,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_bgp_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17001,7 +17050,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_bgp_change_sprites.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17071,7 +17120,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_bg_en_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17141,7 +17190,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_bg_map_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17211,7 +17260,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_obj_en_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17281,7 +17330,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_obj_en_change_variant.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17351,7 +17400,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_obj_size_change.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17421,7 +17470,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_obj_size_change_scx.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17491,7 +17540,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_tile_sel_change.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17561,7 +17610,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_tile_sel_win_change.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17631,7 +17680,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_win_en_change_multiple.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17701,7 +17750,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_win_en_change_multiple_wx.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17771,7 +17820,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_lcdc_win_map_change.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -17841,7 +17890,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_obp0_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17911,7 +17960,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_scx_high_5_bits.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -17981,7 +18030,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_scx_low_3_bits.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18051,7 +18100,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_scy_change.gb (DMG)</th>
                                 <td class="FAIL">
                                     FAIL<br>
@@ -18121,7 +18170,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_window_timing.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18191,7 +18240,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_window_timing_wx_0.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18261,7 +18310,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_wx_4_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18331,7 +18380,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_wx_4_change_sprites.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18401,7 +18450,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_wx_5_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18471,7 +18520,7 @@
                                     No result
                                 </td>
                             </tr>
-                            <tr>
+                            <tr data-model="DMG">
                                 <th class="test">mealybug-tearoom-tests/&#8203;ppu/&#8203;m3_wx_6_change.gb (DMG)</th>
                                 <td class="PASS">
                                     PASS<br>
@@ -18551,14 +18600,97 @@
                 const selects = Array.from(document.querySelectorAll(".col-filter"));
                 const rows = Array.from(document.querySelectorAll("tbody tr"));
                 const rowCount = document.getElementById("rowCount");
+                const resetBtn = document.getElementById("resetFilters");
+                const filterBadge = document.getElementById("filterBadge");
+                const modelCheckboxes = {
+                    DMG: document.getElementById("filter-dmg"),
+                    CGB: document.getElementById("filter-cgb"),
+                    SGB: document.getElementById("filter-sgb")
+                };
 
                 function updateRowCount() {
                     if (!rowCount) return;
                     rowCount.textContent = String(rows.filter(r => !r.hidden).length);
                 }
 
+                function countActiveFilters() {
+                    let count = 0;
+                    selects.forEach(s => { if (s.value !== "ALL") count++; });
+                    Object.values(modelCheckboxes).forEach(cb => { if (cb && !cb.checked) count++; });
+                    return count;
+                }
+
+                function updateResetButton() {
+                    const count = countActiveFilters();
+                    if (count > 0) {
+                        resetBtn.classList.add("active");
+                        filterBadge.textContent = "(" + count + ")";
+                    } else {
+                        resetBtn.classList.remove("active");
+                        filterBadge.textContent = "";
+                    }
+                }
+
+                function cellMatchesFilter(cell, value) {
+                    if (!cell) return true;
+                    const cls = cell.classList;
+                    if (value === "NO_RESULT") {
+                        return cls.contains("NO_RESULT") || cell.textContent.trim() === "No result";
+                    } else if (value === "INFO") {
+                        return cls.contains("INFO") || cls.contains("UNKNOWN");
+                    } else {
+                        return cls.contains(value);
+                    }
+                }
+
+                function applyAllFilters() {
+                    // Gather active column filters
+                    const activeFilters = [];
+                    selects.forEach(sel => {
+                        if (sel.value !== "ALL") {
+                            activeFilters.push({
+                                col: parseInt(sel.dataset.col, 10),
+                                value: sel.value
+                            });
+                        }
+                    });
+
+                    // Gather active model filters
+                    const allowedModels = new Set();
+                    Object.entries(modelCheckboxes).forEach(([model, cb]) => {
+                        if (cb && cb.checked) allowedModels.add(model);
+                    });
+
+                    rows.forEach(row => {
+                        // Check model filter
+                        const rowModel = row.dataset.model || "DMG";
+                        if (!allowedModels.has(rowModel)) {
+                            row.hidden = true;
+                            return;
+                        }
+
+                        // Check all column filters (must match ALL)
+                        if (activeFilters.length === 0) {
+                            row.hidden = false;
+                            return;
+                        }
+
+                        let visible = true;
+                        for (const f of activeFilters) {
+                            const cell = row.children[f.col - 1];
+                            if (!cellMatchesFilter(cell, f.value)) {
+                                visible = false;
+                                break;
+                            }
+                        }
+                        row.hidden = !visible;
+                    });
+
+                    updateRowCount();
+                    updateResetButton();
+                }
+
                 // Position Popover tooltips near the clicked info button.
-                // (Popover API has limited anchoring support across browsers.)
                 let openPopover = null;
                 function clamp(value, min, max) {
                     return Math.min(Math.max(value, min), max);
@@ -18575,14 +18707,10 @@
                         } catch (err) {}
                     }
 
-                    // Ensure it has an approximate size before positioning.
-                    // We'll temporarily show it offscreen if needed.
                     let wasOpen = false;
                     try {
                         wasOpen = pop.matches(":popover-open");
-                    } catch (err) {
-                        // Some browsers may not support :popover-open; ignore.
-                    }
+                    } catch (err) {}
 
                     if (!wasOpen) {
                         try {
@@ -18598,12 +18726,10 @@
                     const popRect = pop.getBoundingClientRect();
                     const gap = 8;
 
-                    // Prefer to the right; if not enough room, place left.
                     let left = btnRect.right + gap;
                     if (left + popRect.width > window.innerWidth - gap) {
                         left = btnRect.left - gap - popRect.width;
                     }
-                    // Align vertically centered on the button.
                     let top = btnRect.top + (btnRect.height / 2) - (popRect.height / 2);
 
                     left = clamp(left, gap, window.innerWidth - gap - popRect.width);
@@ -18634,54 +18760,35 @@
                     openPopover = null;
                 });
 
-                function applyFilter(activeSelect) {
-                    const value = activeSelect.value;
-                    if (value === "ALL") {
-                        rows.forEach(r => r.hidden = false);
-                        updateRowCount();
-                        return;
-                    }
-
-                    const col = parseInt(activeSelect.dataset.col, 10);
-                    rows.forEach(row => {
-                        const cell = row.children[col - 1];
-                        if (!cell) {
-                            row.hidden = false;
-                            return;
-                        }
-
-                        const cls = cell.classList;
-                        let match = false;
-                        if (value === "NO_RESULT") {
-                            match = cls.contains("NO_RESULT") || cell.textContent.trim() === "No result";
-                        } else if (value === "INFO") {
-                            // Treat UNKNOWN as part of INFO for filtering.
-                            match = cls.contains("INFO") || cls.contains("UNKNOWN");
-                        } else {
-                            match = cls.contains(value);
-                        }
-                        row.hidden = !match;
-                    });
-
-                    updateRowCount();
-                }
-
+                // Column filters: no longer reset other selects
                 selects.forEach(sel => {
                     sel.addEventListener("change", () => {
-                        if (sel.value !== "ALL") {
-                            selects.forEach(other => {
-                                if (other !== sel) {
-                                    other.value = "ALL";
-                                }
-                            });
-                        }
-
-                        const active = selects.find(s => s.value !== "ALL") || sel;
-                        applyFilter(active);
+                        applyAllFilters();
                     });
                 });
 
+                // Model checkboxes: prevent unchecking the last one
+                Object.values(modelCheckboxes).forEach(cb => {
+                    if (!cb) return;
+                    cb.addEventListener("change", () => {
+                        const anyChecked = Object.values(modelCheckboxes).some(c => c && c.checked);
+                        if (!anyChecked) {
+                            cb.checked = true;
+                            return;
+                        }
+                        applyAllFilters();
+                    });
+                });
+
+                // Reset button
+                resetBtn.addEventListener("click", () => {
+                    selects.forEach(s => s.value = "ALL");
+                    Object.values(modelCheckboxes).forEach(cb => { if (cb) cb.checked = true; });
+                    applyAllFilters();
+                });
+
                 updateRowCount();
+                updateResetButton();
             })();
         </script>
     </body>

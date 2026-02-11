@@ -272,6 +272,49 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                 padding: 10px 12px;
                 box-shadow: var(--shadow);
             }
+
+            .model-filters {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 6px;
+                font-size: 11px;
+                color: var(--muted);
+            }
+            .model-filters label {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                cursor: pointer;
+                user-select: none;
+            }
+            .model-filters input[type="checkbox"] {
+                margin: 0;
+                cursor: pointer;
+            }
+
+            .reset-btn {
+                display: none;
+                align-items: center;
+                gap: 4px;
+                margin-top: 6px;
+                padding: 3px 10px;
+                font-size: 11px;
+                line-height: 16px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--surface-2);
+                color: var(--muted);
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .reset-btn:hover {
+                color: var(--text);
+                border-color: var(--border-strong);
+            }
+            .reset-btn.active {
+                display: inline-flex;
+            }
         </style>
     </head>
     <body>
@@ -293,6 +336,12 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                         <tr>
                             <th style="text-align:left">
                                 Tests: <span id="rowCount" class="emu-meta">""" + str(len(tests)) + """</span>
+                                <div class="model-filters">
+                                    <label><input type="checkbox" id="filter-dmg" checked> DMG</label>
+                                    <label><input type="checkbox" id="filter-cgb" checked> CGB</label>
+                                    <label><input type="checkbox" id="filter-sgb" checked> SGB</label>
+                                </div>
+                                <button type="button" class="reset-btn" id="resetFilters">Reset filters <span id="filterBadge"></span></button>
                             </th>""")
 
     for col_index, (name, emulator) in enumerate(emulators.items(), start=2):
@@ -337,8 +386,9 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                                 <div id="{popover_id}" class="info-popover" popover>
                                     {test["description"]}
                                 </div>\n"""
+        model = test.get("model", "DMG")
         file.write(f"""
-                            <tr>
+                            <tr data-model="{model}">
                                 <th class="test">{content}</th>""")
         for name, emulator in emulators.items():
             result = emulator["tests"].get(test["name"])
@@ -367,14 +417,97 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                 const selects = Array.from(document.querySelectorAll(".col-filter"));
                 const rows = Array.from(document.querySelectorAll("tbody tr"));
                 const rowCount = document.getElementById("rowCount");
+                const resetBtn = document.getElementById("resetFilters");
+                const filterBadge = document.getElementById("filterBadge");
+                const modelCheckboxes = {
+                    DMG: document.getElementById("filter-dmg"),
+                    CGB: document.getElementById("filter-cgb"),
+                    SGB: document.getElementById("filter-sgb")
+                };
 
                 function updateRowCount() {
                     if (!rowCount) return;
                     rowCount.textContent = String(rows.filter(r => !r.hidden).length);
                 }
 
+                function countActiveFilters() {
+                    let count = 0;
+                    selects.forEach(s => { if (s.value !== "ALL") count++; });
+                    Object.values(modelCheckboxes).forEach(cb => { if (cb && !cb.checked) count++; });
+                    return count;
+                }
+
+                function updateResetButton() {
+                    const count = countActiveFilters();
+                    if (count > 0) {
+                        resetBtn.classList.add("active");
+                        filterBadge.textContent = "(" + count + ")";
+                    } else {
+                        resetBtn.classList.remove("active");
+                        filterBadge.textContent = "";
+                    }
+                }
+
+                function cellMatchesFilter(cell, value) {
+                    if (!cell) return true;
+                    const cls = cell.classList;
+                    if (value === "NO_RESULT") {
+                        return cls.contains("NO_RESULT") || cell.textContent.trim() === "No result";
+                    } else if (value === "INFO") {
+                        return cls.contains("INFO") || cls.contains("UNKNOWN");
+                    } else {
+                        return cls.contains(value);
+                    }
+                }
+
+                function applyAllFilters() {
+                    // Gather active column filters
+                    const activeFilters = [];
+                    selects.forEach(sel => {
+                        if (sel.value !== "ALL") {
+                            activeFilters.push({
+                                col: parseInt(sel.dataset.col, 10),
+                                value: sel.value
+                            });
+                        }
+                    });
+
+                    // Gather active model filters
+                    const allowedModels = new Set();
+                    Object.entries(modelCheckboxes).forEach(([model, cb]) => {
+                        if (cb && cb.checked) allowedModels.add(model);
+                    });
+
+                    rows.forEach(row => {
+                        // Check model filter
+                        const rowModel = row.dataset.model || "DMG";
+                        if (!allowedModels.has(rowModel)) {
+                            row.hidden = true;
+                            return;
+                        }
+
+                        // Check all column filters (must match ALL)
+                        if (activeFilters.length === 0) {
+                            row.hidden = false;
+                            return;
+                        }
+
+                        let visible = true;
+                        for (const f of activeFilters) {
+                            const cell = row.children[f.col - 1];
+                            if (!cellMatchesFilter(cell, f.value)) {
+                                visible = false;
+                                break;
+                            }
+                        }
+                        row.hidden = !visible;
+                    });
+
+                    updateRowCount();
+                    updateResetButton();
+                }
+
                 // Position Popover tooltips near the clicked info button.
-                // (Popover API has limited anchoring support across browsers.)
                 let openPopover = null;
                 function clamp(value, min, max) {
                     return Math.min(Math.max(value, min), max);
@@ -391,14 +524,10 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                         } catch (err) {}
                     }
 
-                    // Ensure it has an approximate size before positioning.
-                    // We'll temporarily show it offscreen if needed.
                     let wasOpen = false;
                     try {
                         wasOpen = pop.matches(":popover-open");
-                    } catch (err) {
-                        // Some browsers may not support :popover-open; ignore.
-                    }
+                    } catch (err) {}
 
                     if (!wasOpen) {
                         try {
@@ -414,12 +543,10 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                     const popRect = pop.getBoundingClientRect();
                     const gap = 8;
 
-                    // Prefer to the right; if not enough room, place left.
                     let left = btnRect.right + gap;
                     if (left + popRect.width > window.innerWidth - gap) {
                         left = btnRect.left - gap - popRect.width;
                     }
-                    // Align vertically centered on the button.
                     let top = btnRect.top + (btnRect.height / 2) - (popRect.height / 2);
 
                     left = clamp(left, gap, window.innerWidth - gap - popRect.width);
@@ -450,54 +577,35 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                     openPopover = null;
                 });
 
-                function applyFilter(activeSelect) {
-                    const value = activeSelect.value;
-                    if (value === "ALL") {
-                        rows.forEach(r => r.hidden = false);
-                        updateRowCount();
-                        return;
-                    }
-
-                    const col = parseInt(activeSelect.dataset.col, 10);
-                    rows.forEach(row => {
-                        const cell = row.children[col - 1];
-                        if (!cell) {
-                            row.hidden = false;
-                            return;
-                        }
-
-                        const cls = cell.classList;
-                        let match = false;
-                        if (value === "NO_RESULT") {
-                            match = cls.contains("NO_RESULT") || cell.textContent.trim() === "No result";
-                        } else if (value === "INFO") {
-                            // Treat UNKNOWN as part of INFO for filtering.
-                            match = cls.contains("INFO") || cls.contains("UNKNOWN");
-                        } else {
-                            match = cls.contains(value);
-                        }
-                        row.hidden = !match;
-                    });
-
-                    updateRowCount();
-                }
-
+                // Column filters: no longer reset other selects
                 selects.forEach(sel => {
                     sel.addEventListener("change", () => {
-                        if (sel.value !== "ALL") {
-                            selects.forEach(other => {
-                                if (other !== sel) {
-                                    other.value = "ALL";
-                                }
-                            });
-                        }
-
-                        const active = selects.find(s => s.value !== "ALL") || sel;
-                        applyFilter(active);
+                        applyAllFilters();
                     });
                 });
 
+                // Model checkboxes: prevent unchecking the last one
+                Object.values(modelCheckboxes).forEach(cb => {
+                    if (!cb) return;
+                    cb.addEventListener("change", () => {
+                        const anyChecked = Object.values(modelCheckboxes).some(c => c && c.checked);
+                        if (!anyChecked) {
+                            cb.checked = true;
+                            return;
+                        }
+                        applyAllFilters();
+                    });
+                });
+
+                // Reset button
+                resetBtn.addEventListener("click", () => {
+                    selects.forEach(s => s.value = "ALL");
+                    Object.values(modelCheckboxes).forEach(cb => { if (cb) cb.checked = true; });
+                    applyAllFilters();
+                });
+
                 updateRowCount();
+                updateResetButton();
             })();
         </script>
     </body>
