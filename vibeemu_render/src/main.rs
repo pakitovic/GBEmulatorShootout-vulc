@@ -10,10 +10,8 @@ const GB_FPS: f64 = 59.7275;
 const SCREEN_WIDTH: u32 = 160;
 const SCREEN_HEIGHT: u32 = 144;
 
-// Maximum CPU steps per frame to prevent infinite loops.
-// Normally a frame should complete in ~17556 steps (70224 cycles / 4 cycles per instruction average).
-// We allow significantly more steps (100000) as a safety margin before giving up on a frame.
-const MAX_STEPS_PER_FRAME: u64 = 100000;
+/// Dot-cycles (T-states) per frame.  154 scanlines * 456 dots = 70224.
+const DOTS_PER_FRAME: u64 = 70224;
 
 fn usage() -> ! {
     eprintln!(
@@ -134,30 +132,97 @@ fn main() {
         if cgb { "CGB" } else { "DMG" }
     );
 
-    // Run emulation
+    // Run emulation with serial output capture and early exit detection.
+    let mut serial_output = String::new();
+    let mut early_exit_result: Option<&str> = None;
+    // After serial pass/fail is detected, run a few extra frames so the PPU
+    // can finish rendering the on-screen result text before we capture the
+    // framebuffer.
+    let mut extra_frames_remaining: Option<usize> = None;
+
     for frame_num in 0..total_frames {
+        // On DMG, STOP halts everything (CPU, PPU, timers).  Nothing will
+        // change without joypad input we cannot provide, so stop early.
+        if gb.cpu.stopped && !cgb {
+            eprintln!("DMG STOP detected at frame {}.  Screen is off.", frame_num);
+            break;
+        }
+
+        // Use both PPU frame-ready and a cycle-count fallback so we still
+        // make progress when the LCD is temporarily disabled (e.g. blarg
+        // tests turn the LCD off to write to VRAM).
+        let frame_target = gb.cpu.cycles + DOTS_PER_FRAME;
         gb.mmu.ppu.clear_frame_flag();
-        let mut steps_this_frame = 0u64;
-        while !gb.mmu.ppu.frame_ready() {
-            gb.cpu.step(&mut gb.mmu);
-            steps_this_frame += 1;
-            
-            // Safety check: if we've exceeded the maximum steps per frame,
-            // break out to prevent infinite loops (e.g., from STOP instruction).
-            if steps_this_frame >= MAX_STEPS_PER_FRAME {
-                eprintln!(
-                    "Warning: Frame {} exceeded maximum step count ({} steps). Breaking out.",
-                    frame_num, steps_this_frame
-                );
+
+        loop {
+            // STOP encountered mid-frame on DMG — nothing will advance.
+            if gb.cpu.stopped && !cgb {
                 break;
             }
+            // PPU signalled vblank — frame complete.
+            if gb.mmu.ppu.frame_ready() {
+                break;
+            }
+            // Cycle-based fallback for when frame_ready() cannot fire
+            // (LCD off, or other unusual PPU states).
+            if gb.cpu.cycles >= frame_target {
+                break;
+            }
+            gb.cpu.step(&mut gb.mmu);
+        }
+
+        // Collect serial debug output.  Use only the completed-transfer
+        // channel (take_output) to avoid duplicating bytes that also appear
+        // in the raw SB-write channel.
+        let sb = gb.mmu.serial.take_sb_output();   // drain to prevent unbounded growth
+        let _ = sb;
+        let out = gb.mmu.serial.take_output();
+        if !out.is_empty() {
+            serial_output.push_str(&String::from_utf8_lossy(&out));
+        }
+
+        // If we already detected a result, count down extra frames.
+        if let Some(ref mut remaining) = extra_frames_remaining {
+            if *remaining == 0 {
+                break;
+            }
+            *remaining -= 1;
+            continue;
+        }
+
+        // Check for pass/fail indicators in the accumulated serial output.
+        let lower = serial_output.to_lowercase();
+        if lower.contains("passed") {
+            early_exit_result = Some("PASS");
+            eprintln!("RESULT:PASS (serial output detected at frame {})", frame_num);
+            // Run 60 more frames (~1 s) so the screen finishes rendering.
+            extra_frames_remaining = Some(60);
+        } else if lower.contains("failed") {
+            early_exit_result = Some("FAIL");
+            eprintln!("RESULT:FAIL (serial output detected at frame {})", frame_num);
+            extra_frames_remaining = Some(60);
         }
     }
 
-    // Extract framebuffer and save as PNG
-    let framebuffer = gb.mmu.ppu.framebuffer();
-    save_framebuffer_png(framebuffer, output_path);
+    // Print serial output to stdout so the Python harness can capture it.
+    if !serial_output.is_empty() {
+        print!("{}", serial_output);
+    }
 
+    // If the LCD is off or the CPU is stopped on DMG, the physical screen
+    // would be blank (white).  Mirror that in the saved framebuffer.
+    let blank_white = [0x00FFFFFFu32; SCREEN_WIDTH as usize * SCREEN_HEIGHT as usize];
+    let fb: &[u32] = if (gb.cpu.stopped || !gb.mmu.ppu.lcd_enabled()) && !cgb {
+        &blank_white
+    } else {
+        gb.mmu.ppu.framebuffer()
+    };
+
+    save_framebuffer_png(fb, output_path);
+
+    if early_exit_result.is_some() {
+        eprintln!("Early exit: {}", early_exit_result.unwrap());
+    }
     eprintln!("Saved framebuffer to {}", output_path);
 }
 

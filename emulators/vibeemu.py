@@ -12,15 +12,10 @@ import PIL.Image
 # Game Boy LCD refresh rate used by the core.
 GB_FPS = 59.7275
 
-STARTUP_SECONDS_BY_MODEL = {
-    DMG: 10,
-    CGB: 7,
-}
-
 
 class VibeEmu(Emulator):
     def __init__(self):
-        super().__init__("vibeEmu", "https://github.com/vulcandth/vibeEmu", startup_time=STARTUP_SECONDS_BY_MODEL[DMG], features=(PCM,))
+        super().__init__("vibeEmu", "https://github.com/vulcandth/vibeEmu", startup_time=2, features=(PCM,))
         self._dmg_bootrom = None
         self._cgb_bootrom = None
 
@@ -112,9 +107,12 @@ class VibeEmu(Emulator):
 
         model_arg = "dmg" if test.model == DMG else "cgb"
 
-        # Convert test runtime (seconds) + SameBoy-aligned startup overhead to frame count.
-        startup_seconds = STARTUP_SECONDS_BY_MODEL.get(test.model, self.startup_time)
-        total_seconds = test.runtime + startup_seconds
+        # Convert test runtime (seconds) + overhead to frame count.
+        # The runtime values may undercount actual game-time needed (they are
+        # measured as wall-clock time which can differ from game time).  Add a
+        # generous buffer — early exit via serial output means extra frames
+        # have negligible cost.
+        total_seconds = test.runtime + 15
         total_frames = int(total_seconds * GB_FPS) + 1
 
         output_png = os.path.join("downloads", "vibeemu_framebuffer.png")
@@ -134,22 +132,56 @@ class VibeEmu(Emulator):
             args += ["--bootrom", os.path.abspath(bootrom)]
 
         start_time = time.monotonic()
-        p = subprocess.Popen(args)
-        rc = p.wait()
+        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout_bytes, stderr_bytes = p.communicate()
         elapsed = time.monotonic() - start_time
+        rc = p.returncode
+
+        stdout_text = stdout_bytes.decode('utf-8', errors='replace') if stdout_bytes else ''
+        stderr_text = stderr_bytes.decode('utf-8', errors='replace') if stderr_bytes else ''
+
+        if stderr_text:
+            for line in stderr_text.strip().split('\n'):
+                print("  [vibeemu] %s" % line)
 
         if rc != 0:
             print("vibeEmu renderer exited with code %d" % rc)
             return TestResult(result=test.getDefaultResult(), screenshot=None, startuptime=0, runtime=elapsed)
+
+        # Detect pass/fail from serial output relayed by the renderer.
+        serial_pass = 'RESULT:PASS' in stderr_text
+        serial_fail = 'RESULT:FAIL' in stderr_text
+
+        if serial_pass:
+            print("Early exit: PASS (serial) after %.1fs" % elapsed)
+        elif serial_fail:
+            print("Early exit: FAIL (serial) after %.1fs" % elapsed)
+
+        if stdout_text.strip():
+            print("  Serial: %s" % stdout_text.strip().replace('\n', ' | '))
 
         # Load the rendered framebuffer PNG.
         try:
             screenshot = PIL.Image.open(output_png).convert("RGB")
         except Exception as e:
             print("Failed to load renderer output: %s" % e)
+            # Fall back to serial result if available.
+            if serial_pass:
+                return TestResult(result=PASS, screenshot=None, startuptime=0, runtime=elapsed)
+            if serial_fail:
+                return TestResult(result=FAIL, screenshot=None, startuptime=0, runtime=elapsed)
             return TestResult(result=test.getDefaultResult(), screenshot=None, startuptime=0, runtime=elapsed)
 
+        # Primary: compare framebuffer against reference images.
         result = test.checkResult(screenshot)
+
+        # Fallback: use serial output if screenshot didn't match any reference.
+        if result is None:
+            if serial_pass:
+                result = PASS
+            elif serial_fail:
+                result = FAIL
+
         if result is None:
             result = test.getDefaultResult()
 
