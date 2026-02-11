@@ -344,24 +344,21 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                                 <button type="button" class="reset-btn" id="resetFilters">Reset filters <span id="filterBadge"></span></button>
                             </th>""")
 
-    emu_id_map = {}  # name -> sanitized id
     for col_index, (name, emulator) in enumerate(emulators.items(), start=2):
         tested_str = emulator.get("tested_str")
-        emu_id = re.sub(r"[^a-zA-Z0-9]+", "_", name).strip("_").lower()
-        emu_id_map[name] = emu_id
         file.write(f"""
-                            <th class="emulator" data-emu="{emu_id}">
+                            <th class="emulator">
                                 <span class="emu-title">
                                     <a href="{emulator["url"]}">{name}</a>
                                 </span>
                                 <span class="emu-meta">
-                                    <span class="emu-passed" id="passed-{emu_id}">{emulator["passed"]}</span>/<span class="emu-total" id="total-{emu_id}">{len(emulator["tests"])}</span>
+                                    {emulator["passed"]}/{len(emulator["tests"])}
                                     &nbsp;&middot;&nbsp;
                                     {f"Tested {tested_str}" if tested_str else "Not yet tested"}
                                 </span>
                                 <label class="col-filter-label">
                                     Filter:
-                                    <select class="col-filter" data-emu="{emu_id}" aria-label="Filter {name}">
+                                    <select class="col-filter" data-col="{col_index}" aria-label="Filter {name}">
                                         <option value="ALL" selected>ALL</option>
                                         <option value="PASS">PASS</option>
                                         <option value="FAIL">FAIL</option>
@@ -394,17 +391,16 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                             <tr data-model="{model}">
                                 <th class="test">{content}</th>""")
         for name, emulator in emulators.items():
-            emu_id = emu_id_map[name]
             result = emulator["tests"].get(test["name"])
             if result:
                 file.write(f"""
-                                <td class="{result["result"]}" data-emu="{emu_id}">
+                                <td class="{result["result"]}">
                                     {result["result"]}<br>
                                     <img class="screenshot" src="data:image/png;base64,{result["screenshot"]}">
                                 </td>""")
             else:
-                file.write(f"""
-                                <td class="NO_RESULT" data-emu="{emu_id}">
+                file.write("""
+                                <td class="NO_RESULT">
                                     No result
                                 </td>""")
         file.write("""
@@ -428,28 +424,6 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                     CGB: document.getElementById("filter-cgb"),
                     SGB: document.getElementById("filter-sgb")
                 };
-
-                // Build list of emulator IDs from header <th data-emu>
-                const headerRow = document.querySelector("thead tr");
-                const emuHeaders = Array.from(headerRow.querySelectorAll("th[data-emu]"));
-                const emuIds = emuHeaders.map(th => th.dataset.emu);
-
-                function getSelectedModels() {
-                    const s = new Set();
-                    Object.entries(modelCheckboxes).forEach(([model, cb]) => {
-                        if (cb && cb.checked) s.add(model);
-                    });
-                    return s;
-                }
-
-                function getCellResult(cell) {
-                    if (!cell) return "NO_RESULT";
-                    const cls = cell.classList;
-                    if (cls.contains("PASS")) return "PASS";
-                    if (cls.contains("FAIL")) return "FAIL";
-                    if (cls.contains("INFO") || cls.contains("UNKNOWN")) return "INFO";
-                    return "NO_RESULT";
-                }
 
                 function updateRowCount() {
                     if (!rowCount) return;
@@ -475,7 +449,7 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                 }
 
                 function cellMatchesFilter(cell, value) {
-                    if (!cell) return value === "NO_RESULT";
+                    if (!cell) return true;
                     const cls = cell.classList;
                     if (value === "NO_RESULT") {
                         return cls.contains("NO_RESULT") || cell.textContent.trim() === "No result";
@@ -486,83 +460,23 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                     }
                 }
 
-                // Recompute pass/total counts for each emulator given allowed models, then reorder columns
-                function updateEmuCountsAndSort(allowedModels) {
-                    // For each emulator, count passes among rows whose model is allowed
-                    const stats = {};  // emuId -> { passed, total }
-                    emuIds.forEach(id => { stats[id] = { passed: 0, total: 0 }; });
-
-                    rows.forEach(row => {
-                        const rowModel = row.dataset.model || "DMG";
-                        if (!allowedModels.has(rowModel)) return;
-
-                        // Iterate emulator cells (skip first child which is the test name <th>)
-                        const cells = Array.from(row.children).slice(1);
-                        cells.forEach(cell => {
-                            const emu = cell.dataset.emu;
-                            if (!emu || !stats[emu]) return;
-                            const result = getCellResult(cell);
-                            if (result !== "FAIL") stats[emu].passed++;
-                            stats[emu].total++;
-                        });
-                    });
-
-                    // Update displayed counts
-                    emuIds.forEach(id => {
-                        const passedEl = document.getElementById("passed-" + id);
-                        const totalEl = document.getElementById("total-" + id);
-                        if (passedEl) passedEl.textContent = String(stats[id].passed);
-                        if (totalEl) totalEl.textContent = String(stats[id].total);
-                    });
-
-                    // Build sorted order: by passed desc, then name alpha
-                    const headerMap = {};
-                    emuHeaders.forEach(th => { headerMap[th.dataset.emu] = th; });
-                    const sorted = emuIds.slice().sort((a, b) => {
-                        const diff = stats[b].passed - stats[a].passed;
-                        if (diff !== 0) return diff;
-                        // Alpha by header text
-                        const nameA = (headerMap[a].querySelector(".emu-title") || headerMap[a]).textContent.trim().toLowerCase();
-                        const nameB = (headerMap[b].querySelector(".emu-title") || headerMap[b]).textContent.trim().toLowerCase();
-                        return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
-                    });
-
-                    // Reorder header <th> elements
-                    const firstTh = headerRow.children[0]; // test name column
-                    sorted.forEach(id => {
-                        headerRow.appendChild(headerMap[id]);
-                    });
-
-                    // Reorder cells in every body row
-                    rows.forEach(row => {
-                        const cellMap = {};
-                        Array.from(row.children).slice(1).forEach(td => {
-                            if (td.dataset.emu) cellMap[td.dataset.emu] = td;
-                        });
-                        sorted.forEach(id => {
-                            if (cellMap[id]) row.appendChild(cellMap[id]);
-                        });
-                    });
-
-                    // Rebuild the selects reference since they moved in the DOM
-                    // (the array itself doesn't change, just their visual position)
-                }
-
                 function applyAllFilters() {
-                    // Gather active model filters
-                    const allowedModels = getSelectedModels();
-
-                    // Update counts and column order
-                    updateEmuCountsAndSort(allowedModels);
-
-                    // Build a lookup: emuId -> filter value
-                    const emuFilters = {};
+                    // Gather active column filters
+                    const activeFilters = [];
                     selects.forEach(sel => {
                         if (sel.value !== "ALL") {
-                            emuFilters[sel.dataset.emu] = sel.value;
+                            activeFilters.push({
+                                col: parseInt(sel.dataset.col, 10),
+                                value: sel.value
+                            });
                         }
                     });
-                    const hasColumnFilters = Object.keys(emuFilters).length > 0;
+
+                    // Gather active model filters
+                    const allowedModels = new Set();
+                    Object.entries(modelCheckboxes).forEach(([model, cb]) => {
+                        if (cb && cb.checked) allowedModels.add(model);
+                    });
 
                     rows.forEach(row => {
                         // Check model filter
@@ -573,20 +487,17 @@ with open("index.html", "wt", encoding="utf-8", newline="\n") as file:
                         }
 
                         // Check all column filters (must match ALL)
-                        if (!hasColumnFilters) {
+                        if (activeFilters.length === 0) {
                             row.hidden = false;
                             return;
                         }
 
                         let visible = true;
-                        const cells = Array.from(row.children).slice(1);
-                        for (const cell of cells) {
-                            const emu = cell.dataset.emu;
-                            if (emu && emuFilters[emu]) {
-                                if (!cellMatchesFilter(cell, emuFilters[emu])) {
-                                    visible = false;
-                                    break;
-                                }
+                        for (const f of activeFilters) {
+                            const cell = row.children[f.col - 1];
+                            if (!cellMatchesFilter(cell, f.value)) {
+                                visible = false;
+                                break;
                             }
                         }
                         row.hidden = !visible;
