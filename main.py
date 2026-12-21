@@ -10,58 +10,183 @@ import sys
 import argparse
 import json
 import traceback
+from importlib import import_module
 
-import testroms.blarg
+import testroms.blargg
 import testroms.mooneye
 import testroms.acid
 import testroms.samesuite
 import testroms.ax6
 import testroms.daid
-import testroms.hacktix
+import testroms.ashiepaws
 import testroms.cpp
 import testroms.mealybug
-from emulators.kigb import KiGB
-from emulators.bgb import BGB
-from emulators.vba import VBA, VBAM
-from emulators.mgba import MGBA
-from emulators.sameboy import SameBoy
-from emulators.nocash import NoCash
-from emulators.gambatte import GambatteSpeedrun
-from emulators.emulicious import Emulicious
-from emulators.bdm import BDM
-from emulators.higan import Higan
-from emulators.goomba import Goomba
-from emulators.binjgb import Binjgb
-from emulators.pyboy import PyBoy
-from emulators.ares import Ares
-from emulators.emmy import Emmy
-from emulators.gameroy import GameRoy
-from emulators.vibeemu import VibeEmu
-from util import *
 from test import *
 
 
-emulators = [
-    BDM(),
-    MGBA(), # Black screen on github actions
-    KiGB(), # Crashes on github actions
-    SameBoy(),
-    BGB(),
-    VBA(),
-    VBAM(),
-    NoCash(),
-    GambatteSpeedrun(),
-    Emulicious(),
-    # Higan(), # Crashes all over the place.
-    Goomba(),
-    Binjgb(),
-    PyBoy(),
-    Ares(),
-    Emmy(),
-    GameRoy(),
-    VibeEmu(),
+def _normalize_emulator_keyword(value):
+    return "".join(c for c in str(value).lower() if c.isalnum())
+
+
+def _matches_emulator_filter(filter_data, keywords):
+    if filter_data is None:
+        return True
+    normalized_keywords = {_normalize_emulator_keyword(keyword) for keyword in keywords}
+
+    out_filter = False
+    for f in filter_data:
+        if f.startswith("!"):
+            out_filter = True
+            if _normalize_emulator_keyword(f[1:]) in normalized_keywords:
+                return False
+    if out_filter:
+        return True
+
+    for f in filter_data:
+        if not f.startswith("!") and _normalize_emulator_keyword(f) in normalized_keywords:
+            return True
+    return False
+
+
+def _new_instance(module_name, class_name):
+    module = import_module(module_name)
+    return getattr(module, class_name)()
+
+
+EMULATOR_SPECS = [
+    {
+        'factory': lambda: _new_instance("emulators.bdm", "BDM"),
+        'keywords': ["Beaten Dying Moon", "bdm", "beaten"],
+        'name': "Beaten Dying Moon",
+        'url': "https://mattcurrie.com/bdm-demo/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.mgba", "MGBA"),
+        'keywords': ["mGBA", "mgba"],
+        'name': "mGBA",
+        'url': "https://mgba.io/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.kigb", "KiGB"),
+        'keywords': ["KiGB", "kigb"],
+        'name': "KiGB",
+        'url': "http://kigb.emuunlim.com/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.sameboy", "SameBoy"),
+        'keywords': ["SameBoy", "sameboy"],
+        'name': "SameBoy",
+        'url': "https://sameboy.github.io/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.bgb", "BGB"),
+        'keywords': ["bgb"],
+        'name': "bgb",
+        'url': "https://bgb.bircd.org/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.vba", "VBA"),
+        'keywords': ["VisualBoyAdvance", "vba"],
+        'name': "VisualBoyAdvance",
+        'url': "https://sourceforge.net/projects/vba",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.vba", "VBAM"),
+        'keywords': ["VisualBoyAdvance-M", "vba-m", "vbam"],
+        'name': "VisualBoyAdvance-M",
+        'url': "https://github.com/visualboyadvance-m/visualboyadvance-m",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.nocash", "NoCash"),
+        'keywords': ["No$gmb", "nocash", "no$gmb"],
+        'name': "No$gmb",
+        'url': "https://problemkaputt.de/gmb.htm",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.gambatte", "GambatteSpeedrun"),
+        'keywords': ["GambatteSpeedrun", "gambatte"],
+        'name': "GambatteSpeedrun",
+        'url': "https://github.com/pokemon-speedrunning/gambatte-speedrun",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.emulicious", "Emulicious"),
+        'keywords': ["Emulicious", "emulicious"],
+        'name': "Emulicious",
+        'url': "https://emulicious.net/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.goomba", "Goomba"),
+        'keywords': ["Goomba", "goomba"],
+        'name': "Goomba",
+        'url': "https://www.dwedit.org/gba/goombacolor.php",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.binjgb", "Binjgb"),
+        'keywords': ["binjgb"],
+        'name': "binjgb",
+        'url': "https://github.com/binji/binjgb",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.pyboy", "PyBoy"),
+        'keywords': ["PyBoy", "pyboy"],
+        'name': "PyBoy",
+        'url': "https://github.com/Baekalfen/PyBoy",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.ares", "Ares"),
+        'keywords': ["ares"],
+        'name': "ares",
+        'url': "https://ares-emu.net/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.emmy", "Emmy"),
+        'keywords': ["Emmy", "emmy"],
+        'name': "Emmy",
+        'url': "https://emmy.n1ark.com/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.gameroy", "GameRoy"),
+        'keywords': ["gameroy", "GameRoy"],
+        'name': "gameroy",
+        'url': "https://github.com/Rodrigodd/gameroy",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.docboy", "DocBoy"),
+        'keywords': ["DocBoy", "docboy"],
+        'name': "docboy",
+        'url': "https://github.com/Docheinstein/docboy",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.gse", "GSE"),
+        'keywords': ["Game Boy Speedrun Emulator", "GSE", "gse"],
+        'name': "GSE",
+        'url': "https://github.com/CasualPokePlayer/GSE",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.vibeemu", "VibeEmu"),
+        'keywords': ["vibeEmu", "vibe-emu-core"],
+        'name': "vibeEmu",
+        'url': "https://github.com/vulcandth/vibeEmu",
+    },
 ]
-tests = testroms.acid.all + testroms.blarg.all + testroms.daid.all + testroms.ax6.all + testroms.mooneye.all + testroms.samesuite.all + testroms.hacktix.all + testroms.cpp.all + testroms.mealybug.all
+
+
+def get_emulator_specs(filter_data):
+    return [
+        spec for spec in EMULATOR_SPECS
+        if _matches_emulator_filter(filter_data, spec['keywords'])
+    ]
+
+
+def get_emulator_json_filename(name):
+    return "%s.json" % (name.replace(" ", "_").lower())
+
+
+def load_emulators(filter_data):
+    return [spec['factory']() for spec in get_emulator_specs(filter_data)]
+
+
+tests = testroms.acid.all + testroms.blargg.all + testroms.daid.all + testroms.ax6.all + testroms.mooneye.all + testroms.samesuite.all + testroms.ashiepaws.all + testroms.cpp.all + testroms.mealybug.all
 
 def checkFilter(input, filter_data):
     if filter_data is None:
@@ -88,36 +213,11 @@ def checkFilter(input, filter_data):
     return False
 
 
-def filterEmulators(emulators, filter_data):
-    if filter_data is None:
-        return emulators
-
-    # If the user provided any positive filter that exactly matches an emulator
-    # name, prefer exact matching to avoid surprises like selecting
-    # "VisualBoyAdvance" also matching "VisualBoyAdvance-M".
-    positive = [f for f in filter_data if not f.startswith("!")]
-    negative = [f[1:] for f in filter_data if f.startswith("!")]
-
-    def norm(s):
-        return str(s).casefold()
-
-    exact_terms = {norm(f) for f in positive}
-    exact_matches = [e for e in emulators if norm(e) in exact_terms]
-
-    if exact_matches:
-        out = exact_matches
-    else:
-        out = [e for e in emulators if checkFilter(e, filter_data)]
-
-    if negative:
-        out = [e for e in out if all(norm(n) not in norm(e) for n in negative)]
-
-    return out
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument('--test', action='append', help="Filter for tests with keywords")
+    test_filter = parser.add_mutually_exclusive_group()
+    test_filter.add_argument('--test', action='append', help="Filter for tests with keywords")
+    test_filter.add_argument('--test-name', help="Run a test by its exact name in the results table")
     parser.add_argument('--emulator', action='append', help="Filter to test only emulators with keywords")
     parser.add_argument('--model', action='append', help="Filter for tests of given model")
     parser.add_argument('--get-runtime', action='store_true')
@@ -131,12 +231,42 @@ if __name__ == "__main__":
             print("Model %s is invalid. Only DMG, CGB and SGB are valid models")
             exit(1)
 
+    if args.test_name is not None:
+        # The HTML table inserts zero-width spaces after slashes for line wrapping.
+        test_name = args.test_name.strip().replace("/\u200b", "/")
+        tests = [test for test in tests if str(test) == test_name]
+        if not tests:
+            parser.error("Unknown test name %r. Use the full name from the results table." % args.test_name)
+
     tests = [
         test
         for test in tests
         if checkFilter(test, args.test) and checkFilter(test.model, args.model)
     ]
-    emulators = filterEmulators(emulators, args.emulator)
+    emulator_specs = get_emulator_specs(args.emulator)
+
+    if args.dump_emulators_json:
+        json.dump({
+            spec['name']: {
+                'file': get_emulator_json_filename(spec['name']),
+                'url': spec['url'],
+            } for spec in emulator_specs
+        }, open("emulators.json", "wt"), indent="  ")
+    if args.dump_tests_json:
+        json.dump([
+            {
+                'name': str(test),
+                'model': test.model,
+                'description': test.description,
+                'url': test.url,
+            } for test in tests
+        ], open("tests.json", "wt"), indent="  ")
+    if args.dump_tests_json or args.dump_emulators_json:
+        print("%d emulators" % (len(emulator_specs)))
+        print("%d tests" % (len(tests)))
+        sys.exit()
+
+    emulators = load_emulators(args.emulator)
 
     print("%d emulators" % (len(emulators)))
     print("%d tests" % (len(tests)))
@@ -150,25 +280,10 @@ if __name__ == "__main__":
                 print("%s: %s: %g seconds" % (emulator, test, emulator.getRunTimeFor(test)))
             emulator.undoSetup()
         sys.exit()
-    if args.dump_emulators_json:
-        json.dump({
-            str(emulator): {
-                "file": emulator.getJsonFilename(),
-                "url": emulator.url,
-            } for emulator in emulators
-        }, open("emulators.json", "wt"), indent="  ")
-    if args.dump_tests_json:
-        json.dump([
-            {
-                'name': str(test),
-                'description': test.description,
-                'url': test.url,
-            } for test in tests
-        ], open("tests.json", "wt"), indent="  ")
-    if args.dump_tests_json or args.dump_emulators_json:
-        sys.exit()
 
     if args.get_startuptime:
+        from util import imageToBase64
+
         f = open("startuptime.html", "wt")
         f.write("<html><body>\n")
         for emulator in emulators:
@@ -223,6 +338,8 @@ if __name__ == "__main__":
                     traceback.print_exc()
         emulator.undoSetup()
     emulators.sort(key=lambda emulator: len([result[0] for result in results[emulator].values() if result.result != "FAIL"]), reverse=True)
+
+    from util import imageToBase64
 
     for emulator in emulators:
         def toBase64(data):

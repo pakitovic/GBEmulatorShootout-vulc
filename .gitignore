@@ -5,3 +5,7 @@ tmp.png
 tmp2.png
 emu
 vibeemu_render/target
+/pages/
+/artifacts/
+/*.json
+/index.html
