@@ -138,7 +138,10 @@ def getScreenshot(title_check):
     disableRoundCorners(hwnd)
     rect = win32gui.GetClientRect(hwnd)
     position = win32gui.ClientToScreen(hwnd, (rect[0], rect[1]))
-    return pyautogui.screenshot(region=(position[0], position[1], rect[2], rect[3]))
+    image = pyautogui.screenshot(region=(position[0], position[1], rect[2], rect[3]))
+    if os.environ.get("SHOOTOUT_CAPTURE_WINDOW") == "true":
+        image.save("last-window.png")
+    return image
 
 def fullscreenScreenshot():
     return pyautogui.screenshot()

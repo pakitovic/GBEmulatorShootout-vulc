@@ -9,6 +9,9 @@ on:
       test:
         type: string
         default: all
+      capture_window:
+        type: boolean
+        default: false
       needs_chromedriver:
         required: false
         type: boolean
@@ -107,6 +110,7 @@ jobs:
         env:
           EMULATOR: ${{ inputs.emulator }}
           TEST_NAME: ${{ inputs.test }}
+          SHOOTOUT_CAPTURE_WINDOW: ${{ inputs.capture_window }}
         run: |
           $filters = @()
           if ($env:TEST_NAME -cne 'all') {
@@ -121,3 +125,11 @@ jobs:
           path: '*.json'
           # One specific test can legitimately require an unsupported model.
           if-no-files-found: ${{ (inputs.test == 'all' || inputs.test == '@proposed') && 'error' || 'ignore' }}
+
+      - name: Upload diagnostic window
+        if: ${{ always() && inputs.capture_window }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.emulator }}-window
+          path: last-window.png
+          if-no-files-found: ignore

@@ -3,6 +3,7 @@ downloads
 *.gbsav
 tmp.png
 tmp2.png
+last-window.png
 emu
 vibeemu_render/target
 /pages/

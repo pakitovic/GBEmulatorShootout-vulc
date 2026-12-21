@@ -166,6 +166,10 @@ their names in **Batch**, separated by commas. For example,
 emulators. The workflow validates all names before starting the matrix
 and publishes the batch in one update.
 
+Use **Diagnostic** to try a change without publishing results. When you
+select one exact test, window-based adapters that use the shared capture
+helper also upload the last emulator client area before cropping and scaling.
+
 For example:
 
 | Emulator | Test | Runs |

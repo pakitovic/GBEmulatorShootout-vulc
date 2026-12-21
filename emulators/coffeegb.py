@@ -16,6 +16,8 @@ class CoffeeGB(Emulator):
             startup_time=15.0,
             features=(PCM,),
         )
+        # Swing changes the title as soon as the cartridge is loaded.
+        self.title_check = lambda title: title == "Coffee GB" or title.endswith(" — Coffee GB")
         # Coffee GB starts a fresh JVM and Swing UI for every ROM. On slower Windows
         # hosts it may run well below real time while the JVM is still warming up.
         # This only extends the deadline; matching screenshots still exit early.
@@ -35,8 +37,10 @@ class CoffeeGB(Emulator):
             return None
 
         home = os.path.abspath(os.path.join("emu", "coffee-gb", model.lower()))
-        os.makedirs(home, exist_ok=True)
-        with open(os.path.join(home, ".coffeegb.properties"), "wt") as f:
+        # Windows uses LOCALAPPDATA in preference to the Java user home.
+        settings = os.path.join(home, "Coffee GB")
+        os.makedirs(settings, exist_ok=True)
+        with open(os.path.join(settings, "coffeegb.properties"), "wt") as f:
             f.write(
                 "\n".join([
                     "system.dmgGames=%s" % model,
@@ -58,8 +62,10 @@ class CoffeeGB(Emulator):
             "-Duser.home=%s" % home,
             "-jar",
             os.path.abspath(COFFEE_GB_JAR),
+            "--profile=" + model.lower(),
+            "--disable-battery-saves",
             os.path.abspath(rom),
-        ], cwd=home)
+        ], cwd=home, env={**os.environ, "LOCALAPPDATA": home})
 
     def getScreenshot(self):
         screenshot = getScreenshot(self.title_check)

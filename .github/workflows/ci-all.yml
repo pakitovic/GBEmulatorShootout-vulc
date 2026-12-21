@@ -44,6 +44,10 @@ on:
         type: string
         required: true
         default: all
+      diagnostic:
+        description: Skip publication and save the last raw emulator window for single-test runs
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -99,13 +103,14 @@ jobs:
     with:
       emulator: ${{ matrix.emulator }}
       test: ${{ inputs.test }}
+      capture_window: ${{ inputs.diagnostic && inputs.test != 'all' && inputs.test != '@proposed' }}
       needs_chromedriver: ${{ matrix.emulator == 'Emmy' }}
       needs_java: ${{ matrix.emulator == 'Coffee GB' }}
       needs_audio: ${{ !contains(fromJSON('["Emmy", "VisualBoyAdvance", "vibeEmu", "WATaBoy", "gb-cycle"]'), matrix.emulator) }}
       extra_requirements: ${{ matrix.emulator == 'Emmy' && 'requirements-emmy.txt' || '' }}
 
   deploy-pages:
-    if: ${{ !cancelled() && needs.select.result == 'success' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && !inputs.diagnostic && needs.select.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: [select, run]
     permissions:
       contents: write

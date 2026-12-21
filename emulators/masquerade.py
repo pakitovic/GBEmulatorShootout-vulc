@@ -66,7 +66,8 @@ class Masquerade(Emulator):
 
     def startProcess(self, rom, *, model, required_features):
         self.sgb = model == SGB
-        self.config["mods"]["_XSCALE"] = "2" if self.sgb else "4"
+        # Pixels are already doubled. Keep the entire window on a 1024x768 desktop.
+        self.config["mods"]["_XSCALE"] = "1" if self.sgb else "2"
         self.config["gb_gbc"].update({
             "_force_gbc_for_gb": str(model == CGB).lower(),
             "_force_gb_for_gbc": str(model == DMG).lower(),
@@ -88,9 +89,10 @@ class Masquerade(Emulator):
         w, h = img.size
         # The renderer centers an aspect-correct image below the 20px menu.
         size = (256, 224) if self.sgb else (160, 144)
-        height = round(w * size[1] / size[0])
-        top = (h + 20 - height) // 2
-        if w < size[0] or top < 0 or top + height > h:
+        scale = min(w / size[0], (h - 20) / size[1])
+        if scale < 1:
             return None
-        frame = img.crop((0, top, w, top + height)).resize(size, PIL.Image.Resampling.NEAREST)
+        width, height = (round(scale * n) for n in size)
+        left, top = (w - width) // 2, (h + 20 - height) // 2
+        frame = img.crop((left, top, left + width, top + height)).resize(size, PIL.Image.Resampling.NEAREST)
         return frame.crop((48, 40, 208, 184)) if self.sgb else frame
