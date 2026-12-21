@@ -24,12 +24,6 @@ def load_emulators(catalog, results_dir):
         path = results_dir / spec["file"]
         data = read_json(path) if path.exists() else {"tests": {}}
         results = data["tests"]
-        # Upstream #81 renamed these ROMs and references without changing
-        # their contents. A few archived results still use the original names.
-        for key in list(results):
-            if key.startswith("hacktix/"):
-                current = key.replace("hacktix/", "ashiepaws/", 1)
-                results.setdefault(current, results.pop(key))
         counts = Counter(row["result"] for row in results.values())
         # Like upstream, count INFO and other non-failing results in the total.
         passed = len(results) - counts["FAIL"]
