@@ -137,6 +137,9 @@ def getScreenshot(title_check):
     
     disableRoundCorners(hwnd)
     rect = win32gui.GetClientRect(hwnd)
+    # A Swing window may exist before its client area has been sized.
+    if rect[2] <= 0 or rect[3] <= 0:
+        return None
     position = win32gui.ClientToScreen(hwnd, (rect[0], rect[1]))
     image = pyautogui.screenshot(region=(position[0], position[1], rect[2], rect[3]))
     if os.environ.get("SHOOTOUT_CAPTURE_WINDOW") == "true":
