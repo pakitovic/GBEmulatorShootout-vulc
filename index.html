@@ -136,6 +136,13 @@
             thead th:first-child {
                 z-index: 4;
             }
+            th.emulator {
+                scroll-margin-inline-start: 230px;
+            }
+            th.emulator:target {
+                outline: 2px solid #818cf8;
+                outline-offset: -2px;
+            }
 
             .emu-title {
                 display: block;
@@ -296,7 +303,7 @@
                     &middot;
                     <a href="https://gbdev.io/GBEmulatorShootout/">Upstream</a>
                     &middot;
-                    Last site update: 2026-12-21 06:43 UTC
+                    Last site update: 2026-12-21 07:12 UTC
                 </aside>
             </header>
 
@@ -313,11 +320,11 @@
                                 </div>
                                 <button type="button" class="reset-btn" id="resetFilters">Reset filters <span id="filterBadge"></span></button>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-vibeemu">
                                 <span class="emu-title">
                                     <a href="https://github.com/vulcandth/vibeEmu">vibeEmu</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="318 passed, 0 failed, 7 INFO. Total includes INFO.">
                                     325/325
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-12-21
@@ -333,11 +340,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-docboy">
                                 <span class="emu-title">
                                     <a href="https://github.com/Docheinstein/docboy">docboy</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="255 passed, 3 failed, 3 INFO. Total includes INFO.">
                                     258/261
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -353,11 +360,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-emulicious">
                                 <span class="emu-title">
                                     <a href="https://emulicious.net/">Emulicious</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="251 passed, 7 failed, 3 INFO. Total includes INFO.">
                                     254/261
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -373,11 +380,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-sameboy">
                                 <span class="emu-title">
                                     <a href="https://sameboy.github.io/">SameBoy</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="250 passed, 11 failed, 3 INFO. Total includes INFO.">
                                     253/264
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -393,11 +400,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-beaten-dying-moon">
                                 <span class="emu-title">
                                     <a href="https://mattcurrie.com/bdm-demo/">Beaten Dying Moon</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="244 passed, 17 failed, 3 INFO. Total includes INFO.">
                                     247/264
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -413,11 +420,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-gse">
                                 <span class="emu-title">
                                     <a href="https://github.com/CasualPokePlayer/GSE">GSE</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="215 passed, 46 failed, 3 INFO. Total includes INFO.">
                                     218/264
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -433,11 +440,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-bgb">
                                 <span class="emu-title">
                                     <a href="https://bgb.bircd.org/">bgb</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="202 passed, 59 failed, 3 INFO. Total includes INFO.">
                                     205/264
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -453,11 +460,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-gambattespeedrun">
                                 <span class="emu-title">
                                     <a href="https://github.com/pokemon-speedrunning/gambatte-speedrun">GambatteSpeedrun</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="166 passed, 38 failed, 3 INFO. Total includes INFO.">
                                     169/207
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -473,11 +480,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-mgba">
                                 <span class="emu-title">
                                     <a href="https://mgba.io/">mGBA</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="147 passed, 114 failed, 3 INFO. Total includes INFO.">
                                     150/264
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -493,11 +500,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-gameroy">
                                 <span class="emu-title">
                                     <a href="https://github.com/Rodrigodd/gameroy">gameroy</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="147 passed, 18 failed, 2 INFO. Total includes INFO.">
                                     149/167
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -513,11 +520,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-binjgb">
                                 <span class="emu-title">
                                     <a href="https://github.com/binji/binjgb">binjgb</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="141 passed, 63 failed, 3 INFO. Total includes INFO.">
                                     144/207
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -533,11 +540,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-visualboyadvance-m">
                                 <span class="emu-title">
                                     <a href="https://github.com/visualboyadvance-m/visualboyadvance-m">VisualBoyAdvance-M</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="107 passed, 97 failed, 3 INFO. Total includes INFO.">
                                     110/207
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -553,11 +560,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-pyboy">
                                 <span class="emu-title">
                                     <a href="https://github.com/Baekalfen/PyBoy">PyBoy</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="88 passed, 170 failed, 3 INFO. Total includes INFO.">
                                     91/261
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -573,11 +580,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-emmy">
                                 <span class="emu-title">
                                     <a href="https://emmy.n1ark.com/">Emmy</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="82 passed, 119 failed, 2 INFO. Total includes INFO.">
                                     84/203
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -593,11 +600,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-goomba">
                                 <span class="emu-title">
                                     <a href="https://www.dwedit.org/gba/goombacolor.php">Goomba</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="44 passed, 158 failed, 3 INFO. Total includes INFO.">
                                     47/205
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -613,11 +620,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-no$gmb">
                                 <span class="emu-title">
                                     <a href="https://problemkaputt.de/gmb.htm">No$gmb</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="39 passed, 161 failed, 5 INFO. Total includes INFO.">
                                     44/205
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-03-20
@@ -633,11 +640,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-visualboyadvance">
                                 <span class="emu-title">
                                     <a href="https://sourceforge.net/projects/vba">VisualBoyAdvance</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="38 passed, 166 failed, 2 INFO. Total includes INFO.">
                                     40/206
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -653,11 +660,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-kigb">
                                 <span class="emu-title">
                                     <a href="http://kigb.emuunlim.com/">KiGB</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="28 passed, 176 failed, 3 INFO. Total includes INFO.">
                                     31/207
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -673,11 +680,11 @@
                                     </select>
                                 </label>
                             </th>
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="emu-ares">
                                 <span class="emu-title">
                                     <a href="https://ares-emu.net/">ares</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="23 passed, 235 failed, 3 INFO. Total includes INFO.">
                                     26/261
                                     &nbsp;&middot;&nbsp;
                                     Tested 2026-06-04
@@ -18665,8 +18672,9 @@
                                     FAIL
                                     <img class="screenshot" loading="lazy" alt="Goomba screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAAAWklEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6GA6fAAGGl3PaAAAAAElFTkSuQmCC">
                                 </td>
-                                <td class="NO_RESULT">
-                                    No result
+                                <td class="FAIL">
+                                    FAIL
+                                    <img class="screenshot" loading="lazy" alt="No$gmb screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAACNElEQVR4nO3Yy5KaQABA0ZlUFvz/17JMVaaKIvIYJRLx5pyVj7ZtvAji5ziOH3T9ePUCOJfAcQLHCRwncJzAcQL/x4GHP520gmMzn7ees/3jle8FHn+b33jHD2J4cJ7l+P0ZLr6r/TzwmvkmTeGHYZjvBPO7q+O/9axdalzMs7+em0e+Bk8v+Xb84e29SuCdkFseHb818vDBfNxewOq7zB8Zx3F/zctnj23vhb7Bq+YfxPJD/Pv5z5jzJJda29MCB8Ikt3cv8LS4rxv3HIqXI6cHp7vHFvqsec5+6xeuc9Xny1fAa77BO7vhzWFn67xr17mCvUP01iXQalHe+K/Km/MKb8R/0XECx90V+M6/q+aXVU7PF7F5mfTor+j5U+peh+vgOOfgOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4T+KPtF0ulw/snkaEjAAAAAElFTkSuQmCC">
                                 </td>
                                 <td class="FAIL">
                                     FAIL
@@ -18748,8 +18756,9 @@
                                     FAIL
                                     <img class="screenshot" loading="lazy" alt="Goomba screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAAAWklEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6GA6fAAGGl3PaAAAAAElFTkSuQmCC">
                                 </td>
-                                <td class="NO_RESULT">
-                                    No result
+                                <td class="FAIL">
+                                    FAIL
+                                    <img class="screenshot" loading="lazy" alt="No$gmb screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAACNElEQVR4nO3Yy5KaQABA0ZlUFvz/17JMVaaKIvIYJRLx5pyVj7ZtvAji5ziOH3T9ePUCOJfAcQLHCRwncJzAcQL/x4GHP520gmMzn7ees/3jle8FHn+b33jHD2J4cJ7l+P0ZLr6r/TzwmvkmTeGHYZjvBPO7q+O/9axdalzMs7+em0e+Bk8v+Xb84e29SuCdkFseHb818vDBfNxewOq7zB8Zx3F/zctnj23vhb7Bq+YfxPJD/Pv5z5jzJJda29MCB8Ikt3cv8LS4rxv3HIqXI6cHp7vHFvqsec5+6xeuc9Xny1fAa77BO7vhzWFn67xr17mCvUP01iXQalHe+K/Km/MKb8R/0XECx90V+M6/q+aXVU7PF7F5mfTor+j5U+peh+vgOOfgOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4TOE7gOIHjBI4T+KPtF0ulw/snkaEjAAAAAElFTkSuQmCC">
                                 </td>
                                 <td class="FAIL">
                                     FAIL
@@ -18832,8 +18841,9 @@
                                     FAIL
                                     <img class="screenshot" loading="lazy" alt="Goomba screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAABKUlEQVR4nO3X226EIBAAUEr6/59M+tCEGK6i6DbNOU8rC+OgA8QQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA3b5WB6SUipYYY/iclNJnE7jv+EjzXIp55cvH51u/4Nc0bz3NJz2c8M34xfB8eWzv/T7j+05yRWbNihtXaP3XoHKPoYo+dfxBS+r0H8fpGce/v8O9vUWlSm4vuk3bz6zIafEO+p/pMM1z6vLAM/lMp/PICm4W1O9y7K3C5thBnPC6uOm+zW3pmi35bNuiB1Yn2SuOp8VN9+0dVdfiFBFWo115wb0zJhdvkdDSmTTovHFx1HYdnKtxppMqnuo/+GoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwh/xA0pK73YDDkiqAAAAAElFTkSuQmCC">
                                 </td>
-                                <td class="NO_RESULT">
-                                    No result
+                                <td class="FAIL">
+                                    FAIL
+                                    <img class="screenshot" loading="lazy" alt="No$gmb screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAABK0lEQVR4nO3Xy26EIBQAUJp0wf9/LcsumhDDUxSdpjlnNTJwvegFYggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMBuX6sDUkpFS4wxfE5K6bMJ3Hd8pHkuxbzy5ePzrV/wa5q3nuaTHk74ZvxieL48tvd+n/F9J7kis2bFjSu0/mtQucdQRZ86/qAldfqP4/SM49/f4d7eolIltxfdpu1nVuS0eAf9z3SY5jl1eeCZfKbTeWQFNwvqdzn2VmFz7CBOeF3cdN/mtnTNlny2bdEDq5PsFcfT4qb79o6qa3GKCKvRrrzg3hmTi7dIaOlMGnTeuDhquw7O1TjTSRVP9R98NQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADhj/gBVS/totepoqAAAAAASUVORK5CYII=">
                                 </td>
                                 <td class="FAIL">
                                     FAIL
