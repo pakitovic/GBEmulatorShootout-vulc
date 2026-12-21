@@ -27,6 +27,10 @@ on:
         required: false
         type: string
         default: ''
+      gbcycle_release:
+        required: false
+        type: string
+        default: ''
 
 jobs:
   run-emulator:
@@ -112,6 +116,7 @@ jobs:
           EMULATOR: ${{ inputs.emulator }}
           TEST_NAME: ${{ inputs.test }}
           SHOOTOUT_CAPTURE_WINDOW: ${{ inputs.capture_window }}
+          GBCYCLE_RELEASE_TAG: ${{ inputs.gbcycle_release }}
         run: |
           $filters = @()
           if ($env:TEST_NAME -cne 'all') {

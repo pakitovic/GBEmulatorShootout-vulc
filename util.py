@@ -77,6 +77,18 @@ def downloadGithubRelease(repo, filename, *, filter=lambda n: "win" in n, allow_
             raise RuntimeError("No release asset matched for %s" % (repo))
         download(url, filename)
 
+def downloadGithubReleaseTag(repo, tag, filename, asset_name):
+    if not os.path.exists(filename):
+        r = requests.get("https://api.github.com/repos/%s/releases/tags/%s" % (repo, tag))
+        r.raise_for_status()
+        data = r.json()
+        for asset in data["assets"]:
+            if asset["name"] == asset_name:
+                print("Using %s release %s (%s)" % (repo, tag, data.get("name", "")))
+                download(asset["browser_download_url"], filename)
+                return
+        raise RuntimeError("No release asset %s in %s release %s" % (asset_name, repo, tag))
+
 def _getz7():
     if os.path.exists("c:/Program Files/7-Zip/7z.exe"):
         return "c:/Program Files/7-Zip/7z.exe"

@@ -48,6 +48,11 @@ on:
         description: Skip publication and save the last raw emulator window for single-test runs
         type: boolean
         default: false
+      gbcycle_release:
+        description: gb-cycle release tag to test (for example nightly). Empty uses the latest release. A non-empty tag skips publication.
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -108,9 +113,10 @@ jobs:
       needs_java: ${{ matrix.emulator == 'Coffee GB' }}
       needs_audio: ${{ !contains(fromJSON('["Emmy", "VisualBoyAdvance", "vibeEmu", "WATaBoy", "gb-cycle"]'), matrix.emulator) }}
       extra_requirements: ${{ matrix.emulator == 'Emmy' && 'requirements-emmy.txt' || '' }}
+      gbcycle_release: ${{ inputs.gbcycle_release }}
 
   deploy-pages:
-    if: ${{ !cancelled() && !inputs.diagnostic && needs.select.result == 'success' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && !inputs.diagnostic && inputs.gbcycle_release == '' && needs.select.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: [select, run]
     permissions:
       contents: write
