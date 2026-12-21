@@ -1,10 +1,11 @@
 
 from configparser import ConfigParser
+import os
 import subprocess
 from pathlib import Path
 import PIL.Image
 
-from util import download, downloadGithubRelease, extract, getScreenshot, setDPIScaling
+from util import download, downloadGithubRelease, extract, getScreenshot, setDPIScaling, setupMesa
 from emulator import Emulator
 from test import CGB, DMG, PCM, SGB
 
@@ -31,6 +32,9 @@ class Masquerade(Emulator):
         )
 
         extract("downloads/masquerade.zip", str(BASE_DIR))
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # The hosted Windows runner lacks a suitable OpenGL driver.
+            setupMesa(str(BASE_DIR))
 
         bios_dir = BASE_DIR / "assets"
         download("https://gbdev.gg8.se/files/roms/bootroms/cgb_boot.bin",
