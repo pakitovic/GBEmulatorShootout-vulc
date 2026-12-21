@@ -75,12 +75,24 @@
     "file": "vibeemu.json",
     "url": "https://github.com/vulcandth/vibeEmu"
   },
+  "Nubo": {
+    "file": "nubo.json",
+    "url": "https://github.com/mschoenm/nubo"
+  },
   "Coffee GB": {
     "file": "coffee_gb.json",
     "url": "https://github.com/trekawek/coffee-gb"
   },
+  "WATaBoy": {
+    "file": "wataboy.json",
+    "url": "https://github.com/EnergeticBark/WATaBoy"
+  },
   "Masquerade": {
     "file": "masquerade.json",
     "url": "https://kotambail-hegde.github.io/Masquerade-Emulator/"
+  },
+  "gb-cycle": {
+    "file": "gb-cycle.json",
+    "url": "https://github.com/pakitovic/gb-cycle"
   }
 }
