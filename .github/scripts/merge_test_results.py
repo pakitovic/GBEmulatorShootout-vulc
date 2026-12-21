@@ -1,7 +1,8 @@
-"""Merge one test's CI artifacts into a checkout of the published report."""
+"""Merge the selected tests without replacing unrelated results or full-run dates."""
 
 import json
 from pathlib import Path
+import sys
 
 
 def read_json(path):
@@ -13,9 +14,7 @@ def write_json(path, data):
 
 
 def merge_test_results(artifacts, pages):
-    # main.py writes the selected test and the emulator catalog before this step.
-    test, = read_json(Path("tests.json"))
-    name = test["name"]
+    selected = {test["name"]: test for test in read_json(Path("tests.json"))}
     catalog = read_json(Path("emulators.json"))
     emulators_path = pages / "emulators.json"
     published_emulators = read_json(emulators_path)
@@ -25,15 +24,18 @@ def merge_test_results(artifacts, pages):
     for artifact in artifacts.glob("*.json"):
         emulator = filenames[artifact.name]
         incoming = read_json(artifact)
-        if set(incoming["tests"]) != {name}:
-            raise ValueError(f"{artifact.name} must contain only the selected test {name!r}")
+        # Some emulators support only a subset of models or features.
+        if not incoming["tests"] or not incoming["tests"].keys() <= selected.keys():
+            raise ValueError(f"{artifact.name} must contain only selected tests")
 
         # The file-level date belongs to the last full suite, if one has run.
-        incoming["tests"][name]["date"] = incoming.pop("date")
+        date = incoming.pop("date")
+        for result in incoming["tests"].values():
+            result["date"] = date
         destination = pages / artifact.name
         if destination.exists():
             published = read_json(destination)
-            published["tests"][name] = incoming["tests"][name]
+            published["tests"].update(incoming["tests"])
             write_json(destination, published)
         else:
             write_json(destination, incoming)
@@ -46,15 +48,38 @@ def merge_test_results(artifacts, pages):
 
     tests_path = pages / "tests.json"
     tests = read_json(tests_path)
-    for index, existing in enumerate(tests):
-        if existing["name"] == name:
-            if existing != test:
-                tests[index] = test
-                write_json(tests_path, tests)
-            break
-    else:
-        write_json(tests_path, tests + [test])
+    by_name = {test["name"]: test for test in tests}
+    by_name.update(selected)
+    merged = list(by_name.values())
+    if merged != tests:
+        write_json(tests_path, merged)
+
+
+def sync_upstream(upstream, pages):
+    """Refresh shared results without dropping tests that only the fork runs."""
+    source = read_json(upstream / "emulators.json")
+    shared = {test["name"] for test in read_json(upstream / "tests.json")}
+    added = {test["name"] for test in read_json(pages / "tests.json")} - shared
+    for emulator, spec in read_json(pages / "emulators.json").items():
+        if emulator == "vibeEmu" or emulator not in source:
+            continue
+        filename = spec["file"]
+        if source[emulator]["file"] != filename:
+            raise ValueError(f"Result filename mismatch for {emulator}")
+        incoming = read_json(upstream / filename)
+        destination = pages / filename
+        if destination.exists():
+            published = read_json(destination)
+            for name, result in published["tests"].items():
+                if name in added:
+                    if "date" in published:
+                        result.setdefault("date", published["date"])
+                    incoming["tests"][name] = result
+        write_json(destination, incoming)
 
 
 if __name__ == "__main__":
-    merge_test_results(Path("artifacts"), Path("pages"))
+    if sys.argv[1:] == ["--sync-upstream"]:
+        sync_upstream(Path("upstream-results"), Path("pages"))
+    else:
+        merge_test_results(Path("artifacts"), Path("pages"))

@@ -109,4 +109,5 @@ jobs:
         with:
           name: ${{ inputs.emulator }}-results
           path: '*.json'
-          if-no-files-found: ignore
+          # One specific test can legitimately require an unsupported model.
+          if-no-files-found: ${{ (inputs.test == 'all' || inputs.test == '@proposed') && 'error' || 'ignore' }}

@@ -31,7 +31,7 @@ on:
           - VisualBoyAdvance
           - VisualBoyAdvance-M
       test:
-        description: Exact test name from the results table, or all
+        description: Exact test name, @proposed for fork additions, or all
         type: string
         required: true
         default: all

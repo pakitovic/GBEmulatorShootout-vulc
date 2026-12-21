@@ -21,6 +21,7 @@ import testroms.daid
 import testroms.ashiepaws
 import testroms.cpp
 import testroms.mealybug
+import testroms.proposed
 from test import *
 
 
@@ -187,6 +188,7 @@ def load_emulators(filter_data):
 
 
 tests = testroms.acid.all + testroms.blargg.all + testroms.daid.all + testroms.ax6.all + testroms.mooneye.all + testroms.samesuite.all + testroms.ashiepaws.all + testroms.cpp.all + testroms.mealybug.all
+tests += testroms.proposed.all
 
 def checkFilter(input, filter_data):
     if filter_data is None:
@@ -217,7 +219,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     test_filter = parser.add_mutually_exclusive_group()
     test_filter.add_argument('--test', action='append', help="Filter for tests with keywords")
-    test_filter.add_argument('--test-name', help="Run a test by its exact name in the results table")
+    test_filter.add_argument('--test-name', help="Run an exact test name or @proposed for the fork's additional tests")
     parser.add_argument('--emulator', action='append', help="Filter to test only emulators with keywords")
     parser.add_argument('--model', action='append', help="Filter for tests of given model")
     parser.add_argument('--get-runtime', action='store_true')
@@ -231,7 +233,9 @@ if __name__ == "__main__":
             print("Model %s is invalid. Only DMG, CGB and SGB are valid models")
             exit(1)
 
-    if args.test_name is not None:
+    if args.test_name == "@proposed":
+        tests = testroms.proposed.all
+    elif args.test_name is not None:
         # The HTML table inserts zero-width spaces after slashes for line wrapping.
         test_name = args.test_name.strip().replace("/\u200b", "/")
         tests = [test for test in tests if str(test) == test_name]

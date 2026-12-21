@@ -7,9 +7,9 @@ is a place to try report improvements and new emulators before proposing them
 upstream. [View the fork's results](https://vulcandth.github.io/GBEmulatorShootout-vulc/)
 or compare them with the [upstream report](https://gbdev.io/GBEmulatorShootout/).
 
-The fork uses upstream's test ROMs, reference images, comparison rules and
-emulator adapters. It adds vibeEmu and records the hardware model for each
-test so the report can filter DMG, CGB and SGB rows. Column totals follow
+The fork keeps upstream's test ROMs, reference images and comparison rules.
+It adds vibeEmu and [61 experimental test rows](testroms/PROPOSED.md).
+The report can filter DMG, CGB and SGB rows. Column totals follow
 upstream's convention of counting all non-failing results, including INFO.
 The date at the top of each column is the last full run for that emulator.
 
@@ -26,6 +26,8 @@ If you'd like to contribute to the project, please read [CONTRIBUTING.md](CONTRI
 - [Ashiepaws](https://github.com/Ashiepaws)' tests ([Bully](https://github.com/Ashiepaws/BullyGB) and [Strikethrough](https://github.com/Ashiepaws/strikethrough.gb))
 - [Matt Currie](https://github.com/mattcurrie)'s [Mealybug Tearoom tests](https://github.com/mattcurrie/mealybug-tearoom-tests)
 - [CasualPokePlayer's tests](https://github.com/CasualPokePlayer/test-roms)
+- [Fork additions](testroms/PROPOSED.md) include sketchtests, SRAM128, TPP1,
+  MBC30, Wilbert Pol's tests, Windesync and whichboot.
 
 ## Tested emulators
 
@@ -72,10 +74,10 @@ python build.py --emulators pages/emulators.json --tests pages/tests.json --resu
 
 On GitHub, use **Actions → Deploy Pages → Run workflow** on `main` to
 rebuild from the fork's existing results. To refresh the baseline, check
-**Replace shared emulator results**. This replaces the shared columns,
-including any local reruns published there, with the JSON from
+**Refresh shared results**. This replaces results for shared tests and
+emulators, including local reruns published there, with the JSON from
 [gbdev's gh-pages branch](https://github.com/gbdev/GBEmulatorShootout/tree/gh-pages).
-It preserves vibeEmu and other fork-only results. Neither option launches
+It preserves fork-only emulators and the extra tests in shared columns. Neither option launches
 an emulator.
 
 ### Run tests locally
@@ -87,11 +89,12 @@ python -m pip install -r requirements-core.txt
 python -m pip install -r requirements.txt
 ```
 
-To try just the fork's addition, run the first command for a single SGB
-test or the second for all models. Each invocation writes `vibeemu.json`.
+Run a single SGB test, the fork's additional tests, or the full suite.
+Each invocation writes `vibeemu.json`.
 
 ```sh
 python main.py --emulator vibeEmu --test-name "cpp/sgb-ext-test.gb"
+python main.py --emulator vibeEmu --test-name=@proposed
 python main.py --emulator vibeEmu
 ```
 
@@ -142,7 +145,7 @@ python build.py --emulators emulators.json --tests tests.json --results-dir . --
 Open **Actions → CI - emulator tests → Run workflow**. Choose an emulator
 from the dropdown and enter the exact, case-sensitive test name from the
 [results table](https://vulcandth.github.io/GBEmulatorShootout-vulc/), including any model
-suffix. Each input defaults to `all`.
+suffix. Enter `@proposed` for all fork additions. Each input defaults to `all`.
 
 For example:
 
@@ -152,14 +155,14 @@ For example:
 | `SameBoy` | `all` | The full suite on SameBoy |
 | `SameBoy` | `acid/which.gb (DMG)` | Only the DMG variant on SameBoy |
 | `vibeEmu` | `cpp/sgb-ext-test.gb` | Only the SGB packet test on vibeEmu |
+| `vibeEmu` | `@proposed` | Only the fork's additional tests on vibeEmu |
 | `all` | `all` | The full suite on every emulator |
 
 Results are available in the run's **Artifacts** section on every branch.
 Only runs on `main` publish to GitHub Pages. A full-suite run replaces each
-emulator's published results file when it produces a new one. A single-test
-run updates only the selected test's result and screenshot for each emulator
-that produced a result. The published JSON records the rerun date on that
-test and preserves the date of the last full suite.
+emulator's published results file when it produces a new one. A partial run
+updates only the selected results and screenshots. The published JSON records
+the rerun date on each updated test and preserves the date of the last full suite.
 
 ## License
 

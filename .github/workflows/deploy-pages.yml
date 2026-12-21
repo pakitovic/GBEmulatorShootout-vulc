@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       sync_upstream:
-        description: Replace shared emulator results with gbdev's published results (keeps vibeEmu)
+        description: Refresh shared results from gbdev and keep fork-only tests and emulators
         type: boolean
         default: false
   workflow_call:
@@ -73,7 +73,7 @@ jobs:
             }
           } else {
             if (!(Test-Path 'artifacts/*.json')) {
-              Write-Host 'No emulator produced a result for the selected test.'
+              Write-Host 'No emulator produced a result for this selection.'
               exit 0
             }
             python main.py --dump-emulators-json --dump-tests-json "--test-name=$env:TEST_NAME"
@@ -85,15 +85,7 @@ jobs:
 
       - name: Import results for shared emulators
         if: inputs.sync_upstream
-        run: |
-          $upstream = Get-Content -Raw upstream-results/emulators.json | ConvertFrom-Json -AsHashtable
-          $catalog = Get-Content -Raw emulators.json | ConvertFrom-Json -AsHashtable
-          foreach ($name in $catalog.Keys) {
-            if ($name -eq 'vibeEmu' -or !$upstream.Contains($name)) { continue }
-            $file = $catalog[$name].file
-            if ($upstream[$name].file -cne $file) { throw "Result filename mismatch for $name" }
-            Copy-Item -LiteralPath (Join-Path upstream-results $file) -Destination pages -Force
-          }
+        run: python .github/scripts/merge_test_results.py --sync-upstream
 
       - name: Rebuild report
         if: steps.update.outputs.publish == 'true'
