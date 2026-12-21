@@ -1,4 +1,5 @@
 import os
+import PIL.Image
 
 from emulator import Emulator
 from test import *
@@ -68,7 +69,19 @@ class CoffeeGB(Emulator):
         ], cwd=home, env={**os.environ, "LOCALAPPDATA": home})
 
     def getScreenshot(self):
-        screenshot = getScreenshot(self.title_check)
-        if screenshot is None or screenshot.size[0] < 160 or screenshot.size[1] < 144:
+        img = getScreenshot(self.title_check)
+        if img is None:
             return None
-        return screenshot.crop((0, screenshot.size[1] - 144, 160, screenshot.size[1]))
+        # Swing fits the game inside its initial Home panel even with scale=1.
+        # UI scale is fixed above. Exclude the menu and status bar, then the
+        # letterboxing around the centered game (also used for borderless SGB).
+        w, h = img.size
+        menu, status = 23, 27
+        scale = min(w / 160, (h - menu - status) / 144)
+        if scale < 1:
+            return None
+        width, height = round(scale * 160), round(scale * 144)
+        left, top = (w - width) // 2, (h + menu - status - height) // 2
+        return img.crop((left, top, left + width, top + height)).resize(
+            (160, 144), PIL.Image.Resampling.NEAREST
+        )

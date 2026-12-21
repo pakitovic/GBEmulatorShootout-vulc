@@ -66,6 +66,8 @@ class Masquerade(Emulator):
 
     def startProcess(self, rom, *, model, required_features):
         self.sgb = model == SGB
+        # The SGB2 boot sequence and border render more slowly under Mesa.
+        self.startup_time = 15.0 if self.sgb else 5.0
         # Pixels are already doubled. Keep the entire window on a 1024x768 desktop.
         self.config["mods"]["_XSCALE"] = "1" if self.sgb else "2"
         self.config["gb_gbc"].update({
