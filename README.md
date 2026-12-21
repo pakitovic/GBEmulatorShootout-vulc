@@ -12,7 +12,10 @@ It adds vibeEmu, five [emulators proposed upstream](#tested-emulators)
 and [61 experimental test rows](testroms/PROPOSED.md).
 The report can filter DMG, CGB and SGB rows. Column totals follow
 upstream's convention of counting all non-failing results, including INFO.
-The date at the top of each column is the last full run for that emulator.
+Hover over a total to see its pass, fail and INFO counts. The date at the
+top of each column is the last full run for that emulator. To link to one
+column, add its lowercase name after `#emu-` and replace spaces with hyphens,
+as in [Coffee GB](https://vulcandth.github.io/GBEmulatorShootout-vulc/#emu-coffee-gb).
 
 If you'd like to contribute to the project, please read [CONTRIBUTING.md](CONTRIBUTING.md).
 

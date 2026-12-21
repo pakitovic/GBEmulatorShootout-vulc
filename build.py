@@ -1,6 +1,7 @@
 """Build the self-contained shootout report from published or local JSON."""
 
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 from html import escape
 import json
@@ -23,14 +24,22 @@ def load_emulators(catalog, results_dir):
         path = results_dir / spec["file"]
         data = read_json(path) if path.exists() else {"tests": {}}
         results = data["tests"]
+        # Upstream #81 renamed these ROMs and references without changing
+        # their contents. A few archived results still use the original names.
+        for key in list(results):
+            if key.startswith("hacktix/"):
+                current = key.replace("hacktix/", "ashiepaws/", 1)
+                results.setdefault(current, results.pop(key))
+        counts = Counter(row["result"] for row in results.values())
         # Like upstream, count INFO and other non-failing results in the total.
-        passed = sum(row["result"] != "FAIL" for row in results.values())
+        passed = len(results) - counts["FAIL"]
         # A single-test run only dates its own cell, never the full suite.
         tested = test_date(data.get("date"))
         emulators[name] = {
             "url": spec["url"],
             "tests": results,
             "passed": passed,
+            "summary": f'{counts["PASS"]} passed, {counts["FAIL"]} failed, {counts["INFO"]} INFO',
             "status": f"Tested {tested}" if tested else ("Partial results" if results else "Not yet tested"),
         }
     return dict(sorted(emulators.items(), key=lambda item: (-item[1]["passed"], item[0])))
@@ -175,6 +184,13 @@ def render(file, emulators, tests):
             }
             thead th:first-child {
                 z-index: 4;
+            }
+            th.emulator {
+                scroll-margin-inline-start: 230px;
+            }
+            th.emulator:target {
+                outline: 2px solid #818cf8;
+                outline-offset: -2px;
             }
 
             .emu-title {
@@ -355,13 +371,14 @@ def render(file, emulators, tests):
                             </th>""")
 
     for col_index, (name, emulator) in enumerate(emulators.items(), start=2):
+        anchor = escape("emu-" + name.lower().replace(" ", "-"))
         name = escape(name)
         file.write(f"""
-                            <th class="emulator" scope="col">
+                            <th class="emulator" scope="col" id="{anchor}">
                                 <span class="emu-title">
                                     <a href="{escape(emulator["url"])}">{name}</a>
                                 </span>
-                                <span class="emu-meta" title="Non-failing results (including INFO) / recorded tests">
+                                <span class="emu-meta" title="{emulator['summary']}. Total includes INFO.">
                                     {emulator["passed"]}/{len(emulator["tests"])}
                                     &nbsp;&middot;&nbsp;
                                     {emulator["status"]}
