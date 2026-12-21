@@ -74,5 +74,13 @@
   "vibeEmu": {
     "file": "vibeemu.json",
     "url": "https://github.com/vulcandth/vibeEmu"
+  },
+  "Coffee GB": {
+    "file": "coffee_gb.json",
+    "url": "https://github.com/trekawek/coffee-gb"
+  },
+  "Masquerade": {
+    "file": "masquerade.json",
+    "url": "https://kotambail-hegde.github.io/Masquerade-Emulator/"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "emulator": "Coffee GB",
+  "tests": {
+    "acid/dmg-acid2.gb": {
+      "result": "FAIL",
+      "startuptime": 5.3430251000000055,
+      "runtime": 27.590814900000026,
+      "screenshot": "",
+      "date": 1797837663.0785928
+    }
+  }
+}
