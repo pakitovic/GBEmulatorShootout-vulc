@@ -1,20 +1,39 @@
 """Fork experiments from gbdev's new-test issues. See PROPOSED.md for sources."""
 
-from test import CGB, DMG, SGB, Test
+from test import CGB, DMG, PASS, SGB, Test
 from testroms import wilbertpol
+from util import compareImage
 
 
 SKETCHTESTS = "https://github.com/Ashiepaws/sketchtests"
 MBC30 = "https://github.com/ZoomTen/mbc30test"
 WHICHBOOT = "https://github.com/nitro2k01/whichboot.gb"
 
+
+class SketchTest(Test):
+    def __init__(self, path, title, verdict, description):
+        super().__init__("sketchtests/" + path, runtime=1.5, url=SKETCHTESTS,
+                         description=description)
+        # The ROM writes two strings at tile (1, 1) and (1, 3). Unused
+        # background tiles can differ even when both strings are correct.
+        self.regions = [(8, y, 8 + 8 * len(text), y + 8)
+                        for y, text in [(8, title), (24, verdict)]]
+        self.expected = [self.pass_result[0].crop(box) for box in self.regions]
+
+    def checkResult(self, screenshot):
+        for box, reference in zip(self.regions, self.expected):
+            if not compareImage(screenshot.crop(box), reference):
+                return None
+        return PASS
+
+
 all = [
-    Test("sketchtests/cpu/instr/daa.gb", runtime=1.5, url=SKETCHTESTS,
-         description="Checks the decimal adjust accumulator instruction."),
-    Test("sketchtests/interrupts/interrupt_priority.gb", runtime=1.5, url=SKETCHTESTS,
-         description="Checks priority when multiple interrupts are pending."),
-    Test("sketchtests/other/model_detector.gb", runtime=1.5, url=SKETCHTESTS,
-         description="Checks that the model detector identifies a DMG."),
+    SketchTest("cpu/instr/daa.gb", "daa.gb", "Test OK!",
+               "Checks the decimal adjust accumulator instruction."),
+    SketchTest("interrupts/interrupt_priority.gb", "interrupt_priority", "Test OK!",
+               "Checks priority when multiple interrupts are pending."),
+    SketchTest("other/model_detector.gb", "model_detector", "DMG",
+               "Checks that the model detector identifies a DMG."),
     Test("sram128/sram128.gb", runtime=3.5, url="https://git.bstream.run/evie/sram128",
          description="Reads and writes all 16 banks of a 128 KiB MBC5 save."),
     Test("tpp1/testrom.gb", model=CGB, runtime=2.5, url="https://github.com/aaaaaa123456789/tpp1",

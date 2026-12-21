@@ -24,7 +24,10 @@ settings at the linked revision, including 16 MiB of ROM, 128 KiB of SRAM,
 RTC and multi-level rumble. The bank data follows `padder.c`.
 
 The sketchtests and SRAM128 references are the authors' example screens
-sampled at 160×144 with nearest-neighbor scaling. Windesync uses the author's
+sampled at 160×144 with nearest-neighbor scaling. For sketchtests, the
+runner compares every pixel of the title and verdict strings on tile rows
+1 and 3. Unused tiles vary across emulators. The full screen stays visible
+in the report. Windesync uses the author's
 [DMG screenshot](https://github.com/nitro2k01/little-things-gb/tree/main/windesync-validate/images)
 at native size. Its three shades map one-to-one at all 23,040 pixels to
 `windesync-reference-sgb.png`. The DMG palette keeps the dark shade within
