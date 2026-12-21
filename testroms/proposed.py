@@ -1,6 +1,10 @@
 """Fork experiments from gbdev's new-test issues. See PROPOSED.md for sources."""
 
-from test import CGB, DMG, PASS, SGB, Test
+from pathlib import Path
+
+from PIL import Image
+
+from test import CGB, DMG, INFO, PASS, SGB, Test
 from testroms import wilbertpol
 from util import compareImage
 
@@ -27,6 +31,24 @@ class SketchTest(Test):
         return PASS
 
 
+class TPP1Test(Test):
+    def __init__(self):
+        super().__init__("tpp1/testrom.gb", model=CGB, runtime=2.5,
+                         url="https://github.com/aaaaaa123456789/tpp1",
+                         description="INFO only. Shows the TPP1 power-on checks before the interactive menu.")
+        self.prompt = Image.open(Path(self.rom).with_name("continue.png"))
+
+    def checkResult(self, screenshot):
+        # The ROM writes "Continue" after the checks, regardless of outcome.
+        # A window alone can be an unsupported cartridge dialog.
+        if screenshot.size == (160, 144) and compareImage(screenshot.crop((56, 136, 120, 144)), self.prompt):
+            return INFO
+        return None
+
+    def getDefaultResult(self):
+        return None
+
+
 all = [
     SketchTest("cpu/instr/daa.gb", "daa.gb", "Test OK!",
                "Checks the decimal adjust accumulator instruction."),
@@ -36,8 +58,7 @@ all = [
                "Checks that the model detector identifies a DMG."),
     Test("sram128/sram128.gb", runtime=3.5, url="https://git.bstream.run/evie/sram128",
          description="Reads and writes all 16 banks of a 128 KiB MBC5 save."),
-    Test("tpp1/testrom.gb", model=CGB, runtime=2.5, url="https://github.com/aaaaaa123456789/tpp1",
-         description="INFO only. Shows the TPP1 power-on checks before the interactive menu."),
+    TPP1Test(),
     # The cartridge alternates between two different bank tables.
     Test("mbc30test/MBC3_Test.gbc (ROM)", rom="mbc30test/MBC3_Test.gbc",
          result="mbc30test/rom.png", runtime=5.5, url=MBC30,

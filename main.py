@@ -363,7 +363,7 @@ if __name__ == "__main__":
             if not skip:
                 try:
                     result = emulator.run(test)
-                    if result is not None:
+                    if result is not None and result.result is not None:
                         results[emulator][test] = result
                 except KeyboardInterrupt:
                     exit(0)

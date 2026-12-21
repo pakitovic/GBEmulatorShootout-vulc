@@ -23,6 +23,12 @@ RGBDS 0.6.1. SRAM128 uses the build commands at revision
 settings at the linked revision, including 16 MiB of ROM, 128 KiB of SRAM,
 RTC and multi-level rumble. The bank data follows `padder.c`.
 
+The TPP1 ROM prints `Continue` at tile (7, 17) after its initial checks.
+`tpp1/continue.png` uses those eight glyphs from the ROM's public-domain
+[`font.asm`](https://github.com/aaaaaa123456789/tpp1/blob/1411e886d26a3f57ad9af743b083aadf03e7435d/testrom/font.asm).
+This prompt identifies the INFO screen even when individual checks fail.
+A launch dialog or timeout before the prompt leaves the cell without a result.
+
 The sketchtests and SRAM128 references are the authors' example screens
 sampled at 160×144 with nearest-neighbor scaling. For sketchtests, the
 runner compares every pixel of the title and verdict strings on tile rows
