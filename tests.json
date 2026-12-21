@@ -1582,5 +1582,371 @@
     "model": "DMG",
     "description": null,
     "url": null
+  },
+  {
+    "name": "sketchtests/cpu/instr/daa.gb",
+    "model": "DMG",
+    "description": "Checks the decimal adjust accumulator instruction.",
+    "url": "https://github.com/Ashiepaws/sketchtests"
+  },
+  {
+    "name": "sketchtests/interrupts/interrupt_priority.gb",
+    "model": "DMG",
+    "description": "Checks priority when multiple interrupts are pending.",
+    "url": "https://github.com/Ashiepaws/sketchtests"
+  },
+  {
+    "name": "sketchtests/other/model_detector.gb",
+    "model": "DMG",
+    "description": "Checks that the model detector identifies a DMG.",
+    "url": "https://github.com/Ashiepaws/sketchtests"
+  },
+  {
+    "name": "sram128/sram128.gb",
+    "model": "DMG",
+    "description": "Reads and writes all 16 banks of a 128 KiB MBC5 save.",
+    "url": "https://git.bstream.run/evie/sram128"
+  },
+  {
+    "name": "tpp1/testrom.gb",
+    "model": "CGB",
+    "description": "INFO only. Shows the TPP1 power-on checks before the interactive menu.",
+    "url": "https://github.com/aaaaaa123456789/tpp1"
+  },
+  {
+    "name": "mbc30test/MBC3_Test.gbc (ROM)",
+    "model": "DMG",
+    "description": "Checks MBC30 access to all 4 MiB of ROM.",
+    "url": "https://github.com/ZoomTen/mbc30test"
+  },
+  {
+    "name": "mbc30test/MBC3_Test.gbc (SRAM)",
+    "model": "DMG",
+    "description": "Checks MBC30 access to all 64 KiB of SRAM.",
+    "url": "https://github.com/ZoomTen/mbc30test"
+  },
+  {
+    "name": "windesync/windesync-validate.gb",
+    "model": "DMG",
+    "description": "Checks the extra pixel when the DMG window is disabled mid-frame.",
+    "url": "https://github.com/nitro2k01/little-things-gb/tree/main/windesync-validate"
+  },
+  {
+    "name": "whichboot/whichboot.gb (DMG)",
+    "model": "DMG",
+    "description": "INFO only. Reports boot registers, timing, VRAM and likely boot ROM.",
+    "url": "https://github.com/nitro2k01/whichboot.gb"
+  },
+  {
+    "name": "whichboot/whichboot.gb (GBC)",
+    "model": "CGB",
+    "description": "INFO only. Reports boot registers, timing, VRAM and likely boot ROM.",
+    "url": "https://github.com/nitro2k01/whichboot.gb"
+  },
+  {
+    "name": "whichboot/whichboot.gb (SGB)",
+    "model": "SGB",
+    "description": "INFO only. Reports boot registers, timing, VRAM and likely boot ROM.",
+    "url": "https://github.com/nitro2k01/whichboot.gb"
+  },
+  {
+    "name": "wilbertpol/gpu/hblank_ly_scx_timing-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/hblank_ly_scx_timing-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/hblank_ly_scx_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/hblank_ly_scx_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/hblank_ly_scx_timing_variant_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/hblank_ly_scx_timing_variant_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_0_timing.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_0_timing.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_1_timing.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_1_timing.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx1_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx1_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx2_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx2_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx3_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx3_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx4_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx4_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx5_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx5_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx6_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx6_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx7_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx7_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_scx8_timing_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_scx8_timing_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_timing_sprites_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_timing_sprites_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_timing_sprites_scx1_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_timing_sprites_scx1_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_timing_sprites_scx2_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_timing_sprites_scx2_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_timing_sprites_scx3_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_timing_sprites_scx3_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_mode0_timing_sprites_scx4_nops.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_mode0_timing_sprites_scx4_nops.s"
+  },
+  {
+    "name": "wilbertpol/gpu/intr_2_timing.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/intr_2_timing.s"
+  },
+  {
+    "name": "wilbertpol/gpu/lcdon_mode_timing.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/lcdon_mode_timing.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_01_mode0_2.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_01_mode0_2.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_mode0_2-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_mode0_2-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_mode1_0-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_mode1_0-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_mode1_2-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_mode1_2-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_mode2_3.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_mode2_3.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly00_mode3_0.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly00_mode3_0.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly143_144_145.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly143_144_145.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly143_144_152_153.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly143_144_152_153.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly143_144_mode0_1.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly143_144_mode0_1.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly143_144_mode3_0.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly143_144_mode3_0.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_0-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_0-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_0-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_0-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_0_write-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_0_write-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_0_write-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_0_write-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_144-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_144-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_144-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_144-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_153-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_153-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_153-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_153-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_153_write-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_153_write-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_153_write-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_153_write-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_write-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_write-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_lyc_write-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_lyc_write-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_new_frame-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_new_frame-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/ly_new_frame-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/ly_new_frame-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/stat_write_if-C.gb",
+    "model": "CGB",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/stat_write_if-C.s"
+  },
+  {
+    "name": "wilbertpol/gpu/stat_write_if-GS.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/stat_write_if-GS.s"
+  },
+  {
+    "name": "wilbertpol/gpu/vblank_if_timing.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/gpu/vblank_if_timing.s"
+  },
+  {
+    "name": "wilbertpol/timer/timer_if.gb",
+    "model": "DMG",
+    "description": null,
+    "url": "https://github.com/entrpntr/wilbertpol-tests/blob/main/wilbertpol/timer/timer_if.s"
   }
 ]
