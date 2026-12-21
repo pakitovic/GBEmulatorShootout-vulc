@@ -17,6 +17,9 @@ on:
         required: false
         type: boolean
         default: true
+      needs_java:
+        type: boolean
+        default: false
       extra_requirements:
         required: false
         type: string
@@ -43,6 +46,13 @@ jobs:
       - name: Install ChromeDriver
         if: ${{ inputs.needs_chromedriver }}
         uses: nanasess/setup-chromedriver@v2.3.0
+
+      - name: Install Java for Coffee GB
+        if: inputs.needs_java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
 
       - name: Install Rust for vibeEmu
         if: ${{ inputs.emulator == 'vibeEmu' }}

@@ -1,5 +1,5 @@
 name: CI - emulator tests
-run-name: "CI - ${{ inputs.emulator }} / ${{ inputs.test }}"
+run-name: "CI - ${{ inputs.batch || inputs.emulator }} / ${{ inputs.test }}"
 
 on:
   workflow_dispatch:
@@ -15,21 +15,30 @@ on:
           - Beaten Dying Moon
           - bgb
           - binjgb
+          - Coffee GB
           - DocBoy
           - Emmy
           - Emulicious
           - GambatteSpeedrun
           - gameroy
+          - gb-cycle
           - Goomba
           - GSE
           - KiGB
+          - Masquerade
           - mGBA
           - No$gmb
+          - Nubo
           - PyBoy
           - SameBoy
           - vibeEmu
           - VisualBoyAdvance
           - VisualBoyAdvance-M
+          - WATaBoy
+      batch:
+        description: Optional comma-separated emulator names to run together. Leave Emulator set to all.
+        type: string
+        required: false
       test:
         description: Exact test name, @proposed for fork additions, or all
         type: string
@@ -54,6 +63,7 @@ jobs:
         id: select
         env:
           EMULATOR: ${{ inputs.emulator }}
+          BATCH: ${{ inputs.batch }}
           TEST_NAME: ${{ inputs.test }}
         run: |
           $filters = @()
@@ -65,9 +75,16 @@ jobs:
 
           $catalog = Get-Content -Raw emulators.json | ConvertFrom-Json
           $emulators = @($catalog.psobject.Properties.Name)
-          if ($env:EMULATOR -ne 'all') {
-            $emulators = @($emulators | Where-Object { $_ -eq $env:EMULATOR })
-            if (!$emulators.Count) { throw "Unknown emulator '$env:EMULATOR'" }
+          if ($env:BATCH -and $env:EMULATOR -ne 'all') {
+            throw 'Select either a single emulator or a batch.'
+          }
+          if ($env:BATCH -or $env:EMULATOR -ne 'all') {
+            $selection = if ($env:BATCH) { $env:BATCH } else { $env:EMULATOR }
+            $requested = @($selection.Split(',') | ForEach-Object { $_.Trim() })
+            foreach ($name in $requested) {
+              if ($name -notin $emulators) { throw "Unknown emulator '$name'" }
+            }
+            $emulators = @($emulators | Where-Object { $_ -in $requested })
           }
           $json = ConvertTo-Json -InputObject $emulators -Compress
           "emulators=$json" >> $env:GITHUB_OUTPUT
@@ -83,7 +100,8 @@ jobs:
       emulator: ${{ matrix.emulator }}
       test: ${{ inputs.test }}
       needs_chromedriver: ${{ matrix.emulator == 'Emmy' }}
-      needs_audio: ${{ matrix.emulator != 'Emmy' && matrix.emulator != 'VisualBoyAdvance' && matrix.emulator != 'vibeEmu' }}
+      needs_java: ${{ matrix.emulator == 'Coffee GB' }}
+      needs_audio: ${{ !contains(fromJSON('["Emmy", "VisualBoyAdvance", "vibeEmu", "WATaBoy", "gb-cycle"]'), matrix.emulator) }}
       extra_requirements: ${{ matrix.emulator == 'Emmy' && 'requirements-emmy.txt' || '' }}
 
   deploy-pages:

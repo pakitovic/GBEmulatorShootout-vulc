@@ -169,6 +169,36 @@ EMULATOR_SPECS = [
         'name': "vibeEmu",
         'url': "https://github.com/vulcandth/vibeEmu",
     },
+    {
+        'factory': lambda: _new_instance("emulators.nubo", "Nubo"),
+        'keywords': ["Nubo", "nubo"],
+        'name': "Nubo",
+        'url': "https://github.com/mschoenm/nubo",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.coffeegb", "CoffeeGB"),
+        'keywords': ["Coffee GB", "coffee-gb", "coffeegb"],
+        'name': "Coffee GB",
+        'url': "https://github.com/trekawek/coffee-gb",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.wataboy", "WATaBoy"),
+        'keywords': ["WATaBoy", "wataboy"],
+        'name': "WATaBoy",
+        'url': "https://github.com/EnergeticBark/WATaBoy",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.masquerade", "Masquerade"),
+        'keywords': ["Masquerade Emulator", "Masquerade", "masquerade"],
+        'name': "Masquerade",
+        'url': "https://kotambail-hegde.github.io/Masquerade-Emulator/",
+    },
+    {
+        'factory': lambda: _new_instance("emulators.gbcycle", "GbCycle"),
+        'keywords': ["gb-cycle", "gbcycle"],
+        'name': "gb-cycle",
+        'url': "https://github.com/pakitovic/gb-cycle",
+    },
 ]
 
 
